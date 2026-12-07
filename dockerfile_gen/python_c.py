@@ -129,6 +129,27 @@ printf '%s\n' '/build/' '**/__pycache__/' '*.pyc' '*.so' '/fast_histogram/versio
     },
     "bcdev__jpy-52": JPY_IMAGE,
     "bcdev__jpy-54": JPY_IMAGE,
+    "bcdev__jpy-64": {
+        **JPY_IMAGE,
+        "base_image": PYGAME_SDL2_IMAGE["base_image"],
+        "install_apt_packages": False,
+        "apt_setup": "",
+        "environment_setup": r"""COPY --from=docker.io/library/eclipse-temurin:8-jdk-jammy@sha256:d57e5d0e3e5dd4cabb74feccfdb36249a58c76a3354a33ee8737813df93b7e0d /opt/java/openjdk /opt/java/openjdk
+ENV PYTHONUNBUFFERED=1 LC_ALL=C.UTF-8 LANG=C.UTF-8 JAVA_HOME=/opt/java/openjdk PYTHONPATH=/testbed:/testbed/src/main/python PYTHONDONTWRITEBYTECODE=1
+
+ADD --checksum=sha256:7a9cdf674fc1703d6382f5f330b3d110ea1b512b51f1652846d9e4e8a588d766 https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz /tmp/apache-maven.tar.gz
+RUN tar -xzf /tmp/apache-maven.tar.gz -C /opt && mv /opt/apache-maven-3.9.9 /opt/maven && rm /tmp/apache-maven.tar.gz
+ENV MAVEN_HOME=/opt/maven PATH=/opt/java/openjdk/bin:/opt/maven/bin:${PATH}""",
+        "project_setup": JPY_IMAGE["project_setup"].replace(
+            "python2.7", "python3"
+        ).replace(
+            "import jpy, jpyutil; print(jpy.__file__); assert jpy.__file__.startswith(\"/testbed/\")",
+            "import os, jpy, jpyutil; print(jpy.__file__); assert os.path.abspath(jpy.__file__).startswith(\"/testbed/\")",
+        ).replace(
+            "'/src/main/python/*.so'",
+            "'/*.so' '/src/main/python/*.so'",
+        ),
+    },
     "cheetahtemplate3__cheetah3-26": {
         "base_image": "quay.io/pypa/manylinux2010_x86_64@sha256:3b5eb5ab9bc73b93740ae4eda9962078951cd3bb7efe837b770360e78c7366fb",
         "install_apt_packages": False,
@@ -300,6 +321,7 @@ IMAGE_RECIPES["pygobject__pycairo-9"] = {
     **IMAGE_RECIPES["pygobject__pycairo-50"],
     "project_setup": IMAGE_RECIPES["pygobject__pycairo-50"]["project_setup"].replace("1.13.4", "1.11.1"),
 }
+IMAGE_RECIPES["pygobject__pycairo-11"] = IMAGE_RECIPES["pygobject__pycairo-9"]
 IMAGE_RECIPES["pygobject__pycairo-42"] = {
     **IMAGE_RECIPES["pygobject__pycairo-48"],
     "project_setup": IMAGE_RECIPES["pygobject__pycairo-48"]["project_setup"].replace("1.14.1", "1.13.3"),
@@ -719,6 +741,7 @@ DIRECT_TEST_BUILDS = {
     "python-pillow__pillow-7257": "python setup.py build_ext --inplace --force",
     "pygobject__pycairo-42": "python setup.py build_ext --inplace --force",
     "pygobject__pycairo-9": "python setup.py build_ext --inplace --force",
+    "pygobject__pycairo-11": "python setup.py build_ext --inplace --force",
     "pygobject__pycairo-57": "python setup.py build_ext --inplace --force",
     "pygobject__pycairo-50": "python setup.py build_ext --inplace --force",
     "pygobject__pycairo-48": "python setup.py build_ext --inplace --force",
@@ -746,6 +769,7 @@ DIRECT_TEST_BUILDS = {
     "astrofrog__fast-histogram-21": FAST_HISTOGRAM_BUILD,
     "bcdev__jpy-52": f"({JPY_MAVEN_BUILD})",
     "bcdev__jpy-54": f"({JPY_MAVEN_BUILD})",
+    "bcdev__jpy-64": f"({JPY_MAVEN_BUILD.replace('python2.7', 'python3')})",
     "ghaering__pysqlite-33": PYSQLITE_BUILD,
     "numpy__numpy-1523": (
         "(sed -i '5i from distutils.errors import DistutilsExecError' numpy/distutils/ccompiler.py &&\n"
@@ -824,6 +848,7 @@ exit "$rc" """,
     "python-pillow__pillow-7257": "python -m pytest -vv --color=no -o console_output_style=classic",
     "pygobject__pycairo-42": "python -m pytest -vv --color=no",
     "pygobject__pycairo-9": "python -m pytest --forked -vv --color=no",
+    "pygobject__pycairo-11": "PYTHONMALLOC=debug python -m pytest --forked -vv --color=no",
     "pygobject__pycairo-57": "python -m pytest --forked -vv --color=no",
     "pygobject__pycairo-50": "python -m pytest --forked -vv --color=no",
     "pygobject__pycairo-48": "python -m pytest -vv --color=no",
@@ -901,6 +926,7 @@ exit "$test_status"
     "astrofrog__fast-histogram-21": PYTEST_COMMAND + " -p no:warnings --hypothesis-show-statistics",
     "bcdev__jpy-52": JPY_UNITTEST_COMMAND,
     "bcdev__jpy-54": JPY_UNITTEST_COMMAND,
+    "bcdev__jpy-64": JPY_UNITTEST_COMMAND.replace("python2.7", "python3"),
     "cheetahtemplate3__cheetah3-26": (
         "./buildandrun --clean -- Cheetah/Tests/SyntaxAndOutput.py -v "
         "GetVar.test1 GetVar.test2 GetVar.test6 2>&1"
