@@ -322,6 +322,36 @@ IMAGE_RECIPES["pygobject__pycairo-9"] = {
     "project_setup": IMAGE_RECIPES["pygobject__pycairo-50"]["project_setup"].replace("1.13.4", "1.11.1"),
 }
 IMAGE_RECIPES["pygobject__pycairo-11"] = IMAGE_RECIPES["pygobject__pycairo-9"]
+
+ITERATION_UTILITIES_IMAGE = {
+    "base_image": FAST_HISTOGRAM_BASE["base_image"],
+    "shallow_checkout": True,
+    "install_apt_packages": False,
+    "environment_setup": r"""ENV PYTHONUNBUFFERED=1 LC_ALL=C.UTF-8 PYTHONPATH=/testbed
+
+RUN python -m pip install --no-cache-dir pytest==3.1.3 py==1.4.34 pytest-forked==1.0.2""",
+    "project_setup": r"""python setup.py build_ext --inplace --force
+python -c 'import os, iteration_utilities; print(iteration_utilities.__version__, iteration_utilities.__file__); assert os.path.abspath(iteration_utilities.__file__).startswith("/testbed/")'
+git checkout HEAD -- .
+printf '%s\n' '/build/' '**/__pycache__/' '*.pyc' '*.so' '/iteration_utilities.egg-info/' >> .git/info/exclude""",
+}
+for _iu_pr in (157, 176, 192, 198, 200):
+    IMAGE_RECIPES[f"mseifert04__iteration_utilities-{_iu_pr}"] = ITERATION_UTILITIES_IMAGE
+
+PYTHON_ZSTD_IMAGE = {
+    "base_image": PYGAME_SDL2_IMAGE["base_image"],
+    "shallow_checkout": True,
+    "install_apt_packages": False,
+    "environment_setup": "ENV PYTHONUNBUFFERED=1 LC_ALL=C.UTF-8 PYTHONPATH=/testbed/src:/testbed",
+    "project_setup": r"""git submodule update --init --depth 1
+git -C zstd remote remove origin
+python setup.py build_ext --inplace --force
+python -c 'import os, zstd; print(zstd.version(), zstd.ZSTD_version(), zstd.__file__); assert os.path.abspath(zstd.__file__).startswith("/testbed/")'
+git checkout HEAD -- .
+printf '%s\n' '/build/' '**/__pycache__/' '*.pyc' '*.so' '/zstd.egg-info/' >> .git/info/exclude""",
+}
+IMAGE_RECIPES["sergey-dryabzhinsky__python-zstd-26"] = PYTHON_ZSTD_IMAGE
+IMAGE_RECIPES["sergey-dryabzhinsky__python-zstd-96"] = PYTHON_ZSTD_IMAGE
 IMAGE_RECIPES["pygobject__pycairo-42"] = {
     **IMAGE_RECIPES["pygobject__pycairo-48"],
     "project_setup": IMAGE_RECIPES["pygobject__pycairo-48"]["project_setup"].replace("1.14.1", "1.13.3"),
@@ -602,6 +632,7 @@ NO_TEST_NODE_APPEND = {
     "python-pillow__pillow-574",
     "python-pillow__pillow-2634",
     "cheetahtemplate3__cheetah3-26", "ghaering__pysqlite-33",
+    "sergey-dryabzhinsky__python-zstd-26", "sergey-dryabzhinsky__python-zstd-96",
     "numpy__numpy-16351", "numpy__numpy-1523",
     "pygame__pygame-2398", "pygame__pygame-2927", "pygame__pygame-702", "pygame__pygame-804",
     "pygame__pygame-515",
@@ -771,6 +802,13 @@ DIRECT_TEST_BUILDS = {
     "bcdev__jpy-54": f"({JPY_MAVEN_BUILD})",
     "bcdev__jpy-64": f"({JPY_MAVEN_BUILD.replace('python2.7', 'python3')})",
     "ghaering__pysqlite-33": PYSQLITE_BUILD,
+    "mseifert04__iteration_utilities-157": "python setup.py build_ext --inplace --force",
+    "mseifert04__iteration_utilities-176": "python setup.py build_ext --inplace --force",
+    "mseifert04__iteration_utilities-192": "python setup.py build_ext --inplace --force",
+    "mseifert04__iteration_utilities-198": "python setup.py build_ext --inplace --force",
+    "mseifert04__iteration_utilities-200": "python setup.py build_ext --inplace --force",
+    "sergey-dryabzhinsky__python-zstd-26": "python setup.py build_ext --inplace --force",
+    "sergey-dryabzhinsky__python-zstd-96": "python setup.py build_ext --inplace --force",
     "numpy__numpy-1523": (
         "(sed -i '5i from distutils.errors import DistutilsExecError' numpy/distutils/ccompiler.py &&\n"
         "    python2.7 setup.py build_ext -i --force &&\n"
@@ -780,6 +818,11 @@ DIRECT_TEST_BUILDS = {
 DIRECT_TEST_OUTPUT_FILTERS = {
     # Remove only xdist's worker prefix; preserve each actual pytest result.
     "scipy__scipy-8822": r"sed -E 's/^\[gw[0-9]+\] //'",
+    "mseifert04__iteration_utilities-157": r"sed -E 's/ <- [^ ]+ (PASSED|FAILED|ERROR|SKIPPED)/ \1/'",
+    "mseifert04__iteration_utilities-176": r"sed -E 's/ <- [^ ]+ (PASSED|FAILED|ERROR|SKIPPED)/ \1/'",
+    "mseifert04__iteration_utilities-192": r"sed -E 's/ <- [^ ]+ (PASSED|FAILED|ERROR|SKIPPED)/ \1/'",
+    "mseifert04__iteration_utilities-198": r"sed -E 's/ <- [^ ]+ (PASSED|FAILED|ERROR|SKIPPED)/ \1/'",
+    "mseifert04__iteration_utilities-200": r"sed -E 's/ <- [^ ]+ (PASSED|FAILED|ERROR|SKIPPED)/ \1/'",
 }
 DIRECT_TEST_COMMANDS = {
     "ultrajson__ultrajson-441": " \\\n    ".join((
@@ -927,6 +970,26 @@ exit "$test_status"
     "bcdev__jpy-52": JPY_UNITTEST_COMMAND,
     "bcdev__jpy-54": JPY_UNITTEST_COMMAND,
     "bcdev__jpy-64": JPY_UNITTEST_COMMAND.replace("python2.7", "python3"),
+    "mseifert04__iteration_utilities-157": "python -c 'import pytest, sys; str(pytest.raises(ValueError, int, \"x\")); sys.exit(pytest.main(sys.argv[1:]))' -v --color=no",
+    "mseifert04__iteration_utilities-176": "python -c 'import pytest, sys; str(pytest.raises(ValueError, int, \"x\")); sys.exit(pytest.main(sys.argv[1:]))' -v --color=no",
+    "mseifert04__iteration_utilities-192": "python -c 'import pytest, sys; str(pytest.raises(ValueError, int, \"x\")); sys.exit(pytest.main(sys.argv[1:]))' -v --color=no",
+    "mseifert04__iteration_utilities-198": "python -c 'import pytest, sys; str(pytest.raises(ValueError, int, \"x\")); sys.exit(pytest.main(sys.argv[1:]))' -v --color=no",
+    "mseifert04__iteration_utilities-200": "python -c 'import _pytest._code, pytest, sys; sys.exit(pytest.main(sys.argv[1:]))' -v --color=no",
+    "sergey-dryabzhinsky__python-zstd-26": (
+        "python -m unittest -v "
+        "tests.test_compress.TestZSTD.test_compression_default_level "
+        "tests.test_compress.TestZSTD.test_compression_default_level_zero "
+        "tests.test_compress.TestZSTD.test_compression_default_level_default "
+        "tests.test_compress.TestZSTD.test_compression_negative_level "
+        "tests.test_compress.TestZSTD.test_compression_negative_level_notdefault 2>&1"
+    ),
+    "sergey-dryabzhinsky__python-zstd-96": (
+        "python -m unittest -v "
+        "tests.test_compress.TestZstdCompress.test_compression_empty_string "
+        "tests.test_compress.TestZstdCompress.test_compression_level20 "
+        "tests.test_compress.TestZstdCompress.test_compression_default_level "
+        "tests.test_compress.TestZstdCompress.test_compression_multiple_blocks 2>&1"
+    ),
     "cheetahtemplate3__cheetah3-26": (
         "./buildandrun --clean -- Cheetah/Tests/SyntaxAndOutput.py -v "
         "GetVar.test1 GetVar.test2 GetVar.test6 2>&1"
