@@ -1,6 +1,7 @@
 .idea/
 .venv/
 __pycache__/
+local_archive/
 logs/
 scratch/
 *.egg-info/
