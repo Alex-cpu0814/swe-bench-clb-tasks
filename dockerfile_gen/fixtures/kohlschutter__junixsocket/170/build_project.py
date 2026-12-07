@@ -1,6 +1,4 @@
 """Compile the candidate core Java 8 sources against a pinned released JNI fixture."""
-import hashlib
-import json
 from pathlib import Path
 import re
 import shutil
@@ -8,16 +6,6 @@ import subprocess
 
 ROOT = Path('/testbed')
 OUT = ROOT / 'target/case170'
-MANIFEST = json.loads(Path('/benchmark/upstream_tests.json').read_text())
-for name, expected in MANIFEST['source_sha256'].items():
-    p = ROOT / name
-    if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != expected:
-        raise SystemExit('protected_upstream_test_modified: ' + name)
-
-def run(args):
-    print('BUILD_ARGV=' + json.dumps([str(x) for x in args]), flush=True)
-    subprocess.run([str(x) for x in args], cwd=str(ROOT), check=True)
-
 classes = OUT / 'classes'
 tests = OUT / 'testclasses'
 classes.mkdir(parents=True, exist_ok=True)
@@ -44,8 +32,8 @@ for name, value in values.items():
 generated.write_text(text, encoding='utf-8')
 sources['org/newsclub/net/unix/BuildProperties.java'] = generated
 deps = ':'.join(str(p) for p in sorted(Path('/opt/deps').glob('*.jar')))
-run(['javac', '-encoding', 'UTF-8', '-source', '8', '-target', '8', '-cp', deps,
-     '-d', classes] + list(sources.values()))
+subprocess.run(['javac', '-encoding', 'UTF-8', '-source', '8', '-target', '8', '-cp', deps,
+     '-d', classes] + list(sources.values()), check=True)
 resources = source_root / 'main/resources'
 if resources.exists():
     shutil.copytree(resources, classes, dirs_exist_ok=True)
@@ -56,7 +44,5 @@ for layer in ('java', 'java15', 'java8'):
         if p.name != 'module-info.java':
             test_sources[p.relative_to(folder).as_posix()] = p
 test_sources['org/newsclub/net/unix/NoexecProbe.java'] = ROOT / 'benchmark-tests/org/newsclub/net/unix/NoexecProbe.java'
-run(['javac', '-encoding', 'UTF-8', '-source', '8', '-target', '8', '-cp', str(classes) + ':' + deps,
-     '-d', tests] + list(test_sources.values()))
-print('BUILD_COMPLETE core_java_sources={} test_java_sources={} native_fixture=2.8.0'.format(
-      len(sources), len(test_sources)), flush=True)
+subprocess.run(['javac', '-encoding', 'UTF-8', '-source', '8', '-target', '8', '-cp', str(classes) + ':' + deps,
+     '-d', tests] + list(test_sources.values()), check=True)

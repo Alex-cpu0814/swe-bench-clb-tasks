@@ -36,17 +36,19 @@ The script pulls any missing CLB images from `yutu0814/` and adds the local `swe
 python prepare_dataset.py -o scratch/local-swebench
 ~~~
 
-To check the generated task repository, run `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`.
-You can also use the exported Parquet for inference and evaluation by passing `scratch/local-swebench/dataset/SWE-bench_CLB` as the dataset.
+Use a fresh output directory if you already prepared an older revision, and use that path in the commands below. To check the generated task repository, run `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`.
+Use the exported local dataset below so inference and evaluation use the IDs from this checkout. Task IDs end in the upstream fix PR number, or the issue number when no fix PR was verified. The [instance ID map](docs/instance-id-map.tsv) includes the original IDs, the v1 image digests, and the v2 image names.
+
+Use `python prepare_dataset.py --rebuilt -o scratch/local-swebench-v2` after the v2 image set is published. The command pulls missing images using the new names and adds the local `swebench/` tags.
 
 ## Validate the reference patch
 
-Run `--gold` on Fast Histogram 159 to check that the image, tests, and scoring work.
+Run `--gold` on Fast Histogram PR #52 (CLB case 159) to check that the image, tests, and scoring work.
 
 ~~~bash
-swebench eval Alex-cpu0814/SWE-bench_CLB --gold \
-    -i astrofrog__fast-histogram-clb-159 \
-    --run-id clb-159-gold \
+swebench eval scratch/local-swebench/dataset/SWE-bench_CLB --gold \
+    -i astrofrog__fast-histogram-52 \
+    --run-id fast-histogram-52-gold \
     --task-repo scratch/local-swebench/swe-bench-clb-tasks
 ~~~
 
@@ -58,14 +60,14 @@ This example uses Fast Histogram 159. Mini-SWE-agent starts a container from the
 
 ~~~bash
 python -m pip install mini-swe-agent
-swebench infer Alex-cpu0814/SWE-bench_CLB \
+swebench infer scratch/local-swebench/dataset/SWE-bench_CLB \
     -m "$MODEL" \
-    --run-id clb-159 \
+    --run-id fast-histogram-52 \
     -w 1 \
-    -- --filter '^astrofrog__fast-histogram-clb-159$'
+    -- --filter '^astrofrog__fast-histogram-52$'
 ~~~
 
-The runner writes predictions to `logs/inference/clb-159/preds.json` and saves the trajectory in the same run directory.
+The runner writes predictions to `logs/inference/fast-histogram-52/preds.json` and saves the trajectory in the same run directory.
 To run the full `test` split, omit the filter line and the trailing backslash on the preceding line.
 Use `-w` to set how many tasks run concurrently during inference.
 
@@ -74,14 +76,14 @@ Use `-w` to set how many tasks run concurrently during inference.
 With `--task-repo`, SWE-bench reads the tasks from the prepared local checkout, validates it, and checks or builds the required images from its Dockerfiles. The evaluator then starts a fresh container and applies the candidate patch. Next, `eval.sh` applies the test patch, writes the evaluation fixtures, and runs the tests.
 
 ~~~bash
-swebench eval Alex-cpu0814/SWE-bench_CLB \
-    -p logs/inference/clb-159/preds.json \
-    -i astrofrog__fast-histogram-clb-159 \
-    --run-id clb-159 \
+swebench eval scratch/local-swebench/dataset/SWE-bench_CLB \
+    -p logs/inference/fast-histogram-52/preds.json \
+    -i astrofrog__fast-histogram-52 \
+    --run-id fast-histogram-52 \
     --task-repo scratch/local-swebench/swe-bench-clb-tasks
 ~~~
 
-Results go to `logs/evaluation/clb-159/results.json`. A task is resolved when all `FAIL_TO_PASS` and `PASS_TO_PASS` tests pass.
+Results go to `logs/evaluation/fast-histogram-52/results.json`. A task is resolved when all `FAIL_TO_PASS` and `PASS_TO_PASS` tests pass.
 For a batch, pass the prediction file to `-p` and omit `-i`. Use a fresh `--run-id` when grading new predictions to avoid reusing an earlier report.
 
 You can also supply your own `predictions.jsonl`. Each row contains `instance_id`, `model_name_or_path`, and `model_patch` in unified diff format.
@@ -94,10 +96,12 @@ You can also supply your own `predictions.jsonl`. Each row contains `instance_id
 
 ## Maintain and export the dataset
 
+For the build order and validation steps for a new or rebuilt task image, see the [CLB task image build workflow (Chinese)](docs/image-build-workflow.md).
+
 Regenerate the task files after changing build or test configuration. Omit `--instance_ids` to regenerate all tasks. Use `--check` to verify that the checked-in files match the current configuration.
 
 ~~~bash
-dockerfile-gen --instance_ids astrofrog__fast-histogram-clb-159
+dockerfile-gen --instance_ids astrofrog__fast-histogram-52
 dockerfile-gen --check
 ~~~
 
@@ -108,11 +112,11 @@ To build one task under a separate local tag:
 ~~~bash
 docker build \
     --platform linux/amd64 \
-    -t clb-local/fast-histogram-159:source \
-    tasks/astrofrog__fast-histogram-clb-159
+    -t clb-local/fast-histogram-52:source \
+    tasks/astrofrog__fast-histogram-52
 ~~~
 
-Builds require network access to the registries and dependency sources named in each Dockerfile, such as PyPI, GitHub, Maven Central, and OS package repositories. They do not call a model API. The 72 recipes have been migrated and statically checked; only Fast Histogram 159 has completed source-build qualification. The other 71 await individual build and evaluation checks. Published Docker Hub images have not been replaced. See [Validation results](docs/validation.md).
+Builds require network access to the registries and dependency sources named in each Dockerfile, such as PyPI, GitHub, Maven Central, and OS package repositories. They do not call a model API. The 72 recipes have been migrated and statically checked. See [Validation results](docs/validation.md) for the individual source builds and evaluations completed so far.
 
 `--for-publish` runs the SWE-bench task check during export and writes the published `yutu0814/` addresses to `image`.
 

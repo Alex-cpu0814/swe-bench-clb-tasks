@@ -1,0 +1,62 @@
+diff --git a/modules/core/src/test/java/org/lwjgl/system/DebugAllocatorTest.java b/modules/core/src/test/java/org/lwjgl/system/DebugAllocatorTest.java
+new file mode 100644
+--- /dev/null
++++ b/modules/core/src/test/java/org/lwjgl/system/DebugAllocatorTest.java
+@@ -0,0 +1,57 @@
++package org.lwjgl.system;
++
++import org.lwjgl.system.MemoryManage.DebugAllocator;
++import org.lwjgl.system.MemoryUtil.MemoryAllocationReport;
++import org.testng.annotations.Test;
++
++import static org.lwjgl.system.MemoryUtil.*;
++import static org.testng.Assert.*;
++
++@Test(singleThreaded = true)
++public class DebugAllocatorTest {
++
++    private final DebugAllocator allocator = new DebugAllocator(MemoryManage.getInstance());
++
++    public void testFreeNull() {
++        long before = trackedBytes();
++        long address = allocator.malloc(32);
++        assertTrue(address != NULL);
++        try {
++            assertEquals(trackedBytes(), before + 32);
++            allocator.free(NULL);
++            allocator.free(NULL);
++            assertEquals(trackedBytes(), before + 32);
++        } finally {
++            allocator.free(address);
++        }
++        assertEquals(trackedBytes(), before);
++    }
++
++    public void testAlignedFreeNull() {
++        long before = trackedBytes();
++        long address = allocator.aligned_alloc(16, 32);
++        assertTrue(address != NULL);
++        try {
++            assertEquals(trackedBytes(), before + 32);
++            allocator.aligned_free(NULL);
++            assertEquals(trackedBytes(), before + 32);
++        } finally {
++            allocator.aligned_free(address);
++        }
++        assertEquals(trackedBytes(), before);
++    }
++
++    private static long trackedBytes() {
++        final long thread = Thread.currentThread().getId();
++        final long[] bytes = { 0L };
++        DebugAllocator.report(new MemoryAllocationReport() {
++            @Override
++            public void invoke(long memory, long threadId, String threadName, StackTraceElement... stacktrace) {
++                if (threadId == thread) {
++                    bytes[0] += memory;
++                }
++            }
++        });
++        return bytes[0];
++    }
++}

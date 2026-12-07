@@ -20,14 +20,14 @@ from dockerfile_gen.utils import task_image
 DATASET_NAME = "SWE-bench_CLB"
 
 
-def copy_tasks(repo: Path, checkout: Path) -> dict[str, str]:
+def copy_tasks(repo: Path, checkout: Path, *, rebuilt: bool = False) -> dict[str, str]:
     """Copy task files with the image names required by the official checker."""
     shutil.copy2(repo / "sweb.yaml", checkout)
     shutil.copytree(repo / "eval", checkout / "eval")
     images = {}
     for task in task_dirs(repo):
         metadata = load_yaml(task / "task.yaml")
-        images[task.name] = task_image(task.name, metadata)
+        images[task.name] = task_image(task.name, metadata, rebuilt=rebuilt)
         metadata["image"] = expected_image(task.name)
         metadata.pop("image_name", None)
         target = checkout / "tasks" / task.name
@@ -76,6 +76,7 @@ def main() -> int:
         "--for-publish", action="store_true",
         help="Export data with the public Docker Hub image addresses",
     )
+    parser.add_argument("--rebuilt", action="store_true", help="Use the v2 image names")
     options = parser.parse_args()
     repo = Path(__file__).resolve().parent
     output = options.output.resolve()
@@ -88,7 +89,7 @@ def main() -> int:
             staging = Path(directory) / "output"
             checkout = staging / "swe-bench-clb-tasks"
             checkout.mkdir(parents=True)
-            images = copy_tasks(repo, checkout)
+            images = copy_tasks(repo, checkout, rebuilt=options.rebuilt)
             if options.for_publish:
                 export_for_publish(repo, checkout, output, images)
             else:

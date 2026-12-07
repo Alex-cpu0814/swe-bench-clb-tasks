@@ -1,0 +1,41 @@
+@BASE_STAGES@
+
+FROM @BASE_IMAGE@
+
+@PACKAGE_FRONTEND@
+ENV TZ=Etc/UTC
+
+@SYSTEM_SETUP@
+
+@ENVIRONMENT_SETUP@
+
+ARG REPO_URL=@REPO_URL@
+ARG BASE_COMMIT=@BASE@
+ARG INSTANCE_ID=@INSTANCE@
+
+RUN <<'EOF_b1406053c7c0'
+#!/bin/bash
+set -euo pipefail
+git --version
+@CHECKOUT@
+@BEFORE_REMOTE_REMOVE@
+git remote remove origin
+base_epoch=$(git show -s --format=%ct "$BASE_COMMIT")
+for tag in $(git tag -l); do if tag_epoch=$(git log -1 --format=%ct "refs/tags/$tag" -- 2>/dev/null) && [[ -n "$tag_epoch" && "$tag_epoch" -gt "$base_epoch" ]]; then git tag -d "$tag"; fi; done
+git branch | grep -v '^\*' | xargs -r git branch -D || true
+git reflog expire --expire=now --all
+git gc --prune=now --aggressive
+newer_commits=$(git rev-list --count --all --since="@$((base_epoch + 1))")
+test "$newer_commits" -eq 0
+git config core.autocrlf false
+@PROJECT_SETUP@
+
+test "$(git rev-parse HEAD)" = "$BASE_COMMIT"
+git diff --exit-code "$BASE_COMMIT" --
+worktree_status=$(git status --porcelain)
+test -z "$worktree_status"
+EOF_b1406053c7c0
+
+WORKDIR /testbed
+CMD ["/bin/bash"]
+@RUNTIME_SETTINGS@

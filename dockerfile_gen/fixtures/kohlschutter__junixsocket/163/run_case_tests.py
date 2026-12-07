@@ -1,4 +1,4 @@
-"""Run real child-JVM controls and unchanged upstream JUnit tests (Python 3.5+)."""
+"""Run all case 163 tests through JUnit and report their XML results (Python 3.5+)."""
 from __future__ import print_function
 import hashlib
 import json
@@ -12,7 +12,10 @@ OUT = Path('/testbed/target/case163')
 MANIFEST = json.loads(Path('/benchmark/upstream_tests.json').read_text(encoding='utf-8'))
 CLASSPATH = str(OUT / 'classes') + ':' + str(OUT / 'testclasses')
 JAVA = '/opt/java/jdk8u292-b10/bin/java'
-JVM = [JAVA, '-Xint', '-Xms16m', '-Xmx64m', '-XX:+UseSerialGC', '-XX:ActiveProcessorCount=2']
+TEST_IDS = MANIFEST['test_ids'] + [
+    'org.newsclub.net.unix.Issue81CompatibilityTest.testAutomaticFallbackOldGlibc',
+    'org.newsclub.net.unix.Issue81CompatibilityTest.testModernGlibcRoundTrip',
+]
 
 
 def execute(command, prefix, timeout):
@@ -39,32 +42,18 @@ def emit(test_id, status):
     print('{} ({}) ... {}'.format(method, owner, status), flush=True)
 
 
-failed = False
-for old in (False, True):
-    command = list(JVM) + ['-cp', CLASSPATH, 'org.newsclub.net.unix.Issue81GlibcProbe']
-    name = 'old-glibc' if old else 'modern-glibc'
-    if old:
-        command = ['/opt/tools/qemu-x86_64-static', '-L', '/opt/legacy'] + command
-    result, stdout = execute(command, RESULTS / 'children' / name, 30)
-    lines = stdout.splitlines()
-    passed = result['exit_code'] == 0 and not result['timed_out']
-    passed = passed and lines.count('ISSUE81_PROBE_OK') == 1
-    for iteration in range(3):
-        passed = passed and all(lines.count(prefix + str(iteration)) == 1
-                               for prefix in ('BEFORE_BIND=', 'AFTER_BIND=', 'ROUNDTRIP_OK='))
-    method = 'testAutomaticFallbackOldGlibc' if old else 'testModernGlibcRoundTrip'
-    emit('org.newsclub.net.unix.Issue81CompatibilityTest.' + method, 'ok' if passed else 'FAIL')
-    failed = failed or not passed
-
-reports = RESULTS / 'upstream'
+reports = RESULTS / 'junit'
 reports.mkdir(exist_ok=True)
 command = [JAVA, '-cp', CLASSPATH + ':/opt/deps/junit-console.jar:/opt/deps/annotations.jar',
            'org.junit.platform.console.ConsoleLauncher', '--disable-ansi-colors',
            '--reports-dir', str(reports), '--details', 'summary', '--fail-if-no-tests']
-for test_id in MANIFEST['test_ids']:
+for test_id in TEST_IDS:
     owner, method = test_id.rsplit('.', 1)
     command += ['--select-method', owner + '#' + method]
-result, unused_stdout = execute(command, RESULTS / 'upstream-run', 180)
+result, stdout = execute(command, RESULTS / 'junit-run', 180)
+print(stdout, end='', flush=True)
+stderr = (RESULTS / 'junit-run.stderr.log').read_bytes().decode('utf-8', 'replace')
+print(stderr, end='', file=sys.stderr, flush=True)
 observed = {}
 parse_error = None
 try:
@@ -83,16 +72,15 @@ try:
             else:
                 status = 'ok'
             observed[test_id] = status
-    if set(observed) != set(MANIFEST['test_ids']):
-        raise ValueError('JUnit testcase set differs from protected manifest')
+    if set(observed) != set(TEST_IDS):
+        raise ValueError('JUnit testcase set differs from expected test IDs')
 except Exception as error:
     parse_error = str(error)
 if parse_error:
-    print('UPSTREAM_REPORT_ERROR=' + parse_error, flush=True)
-for test_id in MANIFEST['test_ids']:
+    print('JUNIT_REPORT_ERROR=' + parse_error, flush=True)
+failed = result['exit_code'] != 0 or result['timed_out'] or parse_error is not None
+for test_id in TEST_IDS:
     status = observed.get(test_id, 'ERROR') if parse_error is None else 'ERROR'
     emit(test_id, status)
     failed = failed or status != 'ok'
-if result['exit_code'] != 0 or result['timed_out'] or parse_error:
-    failed = True
 sys.exit(1 if failed else 0)

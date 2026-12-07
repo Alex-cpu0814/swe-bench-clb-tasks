@@ -1,0 +1,39 @@
+#!/bin/bash
+set -uxo pipefail
+cd /testbed
+git config --global --add safe.directory /testbed
+git status
+git show --no-patch --oneline HEAD
+git -c core.fileMode=false diff 20cdbb714300bdb2502d9ac44740c85c64cce691
+git checkout 20cdbb714300bdb2502d9ac44740c85c64cce691 -- src/test/python/jpy_array_test.py
+git apply -v - <<'EOF_114329324912'
+diff --git a/src/test/python/jpy_array_test.py b/src/test/python/jpy_array_test.py
+index 85f159e..431011e 100644
+--- a/src/test/python/jpy_array_test.py
++++ b/src/test/python/jpy_array_test.py
+@@ -98,6 +98,15 @@ class TestJavaArrays(unittest.TestCase):
+         self.do_test_array_protocol('java.lang.Object', [None, None, None], [File('A'), 'B', 3])
+ 
+ 
++    def test_array_item_del(self):
++        Integer = jpy.get_type('java.lang.Integer')
++        a = jpy.array(Integer, 3)
++        try:
++            del a[1]
++        except RuntimeError as err:
++            self.assertEqual(err.args[0], 'cannot delete items of Java arrays')
++
++
+     def do_test_basic_buffer_protocol(self, type, itemsize, values):
+ 
+         a = jpy.array(type, 4)
+EOF_114329324912
+(python2.7 setup.py clean build_ext --inplace --force && mvn -o -B clean test-compile) || exit 2
+: '>>>>> Start Test Output'
+(python2.7 /opt/clb/run_unittest.py \
+    src/test/python/jpy_array_test.py::TestJavaArrays::test_array_int \
+    src/test/python/jpy_array_test.py::TestJavaArrays::test_array_object \
+    src/test/python/jpy_array_test.py::TestJavaArrays::test_buffer_int \
+    src/test/python/jpy_array_test.py::TestJavaArrays::test_array_item_del) | cat
+: '>>>>> End Test Output'
+git checkout 20cdbb714300bdb2502d9ac44740c85c64cce691 -- src/test/python/jpy_array_test.py

@@ -38,17 +38,19 @@ python -m pip install -e .
 python prepare_dataset.py -o scratch/local-swebench
 ~~~
 
-要校验本地任务，运行 `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`。
-后面的推理和评测命令也可以将数据集名称替换成 `scratch/local-swebench/dataset/SWE-bench_CLB`，直接使用导出的本地 Parquet。
+如果准备过较早版本，请指定一个新的输出目录，并把下方命令中的路径替换为该目录。要校验本地任务，运行 `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`。
+以下推理和评测命令使用本次导出的本地数据集，确保任务 ID 与本地仓库一致。任务 ID 优先采用上游修复 PR 编号，未核实到修复 PR 时采用 Issue 编号。[实例映射表](instance-id-map.tsv) 记录了旧 ID、v1 镜像摘要和 v2 镜像名。
+
+整套 v2 镜像发布后，可运行 `python prepare_dataset.py --rebuilt -o scratch/local-swebench-v2`。脚本会按新名称拉取本机缺少的镜像，再添加本地 `swebench/` 标签。
 
 ## 验证参考补丁
 
-先用 `--gold` 评测 Fast Histogram 159 的参考补丁，确认镜像、测试和评分流程可用。
+先用 `--gold` 评测 Fast Histogram PR #52（CLB case159）的参考补丁，确认镜像、测试和评分流程可用。
 
 ~~~bash
-swebench eval Alex-cpu0814/SWE-bench_CLB --gold \
-    -i astrofrog__fast-histogram-clb-159 \
-    --run-id clb-159-gold \
+swebench eval scratch/local-swebench/dataset/SWE-bench_CLB --gold \
+    -i astrofrog__fast-histogram-52 \
+    --run-id fast-histogram-52-gold \
     --task-repo scratch/local-swebench/swe-bench-clb-tasks
 ~~~
 
@@ -60,14 +62,14 @@ swebench eval Alex-cpu0814/SWE-bench_CLB --gold \
 
 ~~~bash
 python -m pip install mini-swe-agent
-swebench infer Alex-cpu0814/SWE-bench_CLB \
+swebench infer scratch/local-swebench/dataset/SWE-bench_CLB \
     -m "$MODEL" \
-    --run-id clb-159 \
+    --run-id fast-histogram-52 \
     -w 1 \
-    -- --filter '^astrofrog__fast-histogram-clb-159$'
+    -- --filter '^astrofrog__fast-histogram-52$'
 ~~~
 
-预测写入 `logs/inference/clb-159/preds.json`，轨迹也保存在该次运行的目录下。
+预测写入 `logs/inference/fast-histogram-52/preds.json`，轨迹也保存在该次运行的目录下。
 要运行完整的 `test` split，省略筛选行和它上一行末尾的反斜杠。
 `-w` 设置生成补丁时的并行题数。
 
@@ -76,14 +78,14 @@ swebench infer Alex-cpu0814/SWE-bench_CLB \
 指定 `--task-repo` 后，SWE-bench 从准备好的本地副本读取任务，校验任务文件，并按其中的 Dockerfile 检查或构建镜像。随后评测器启动新容器并应用候选补丁，`eval.sh` 再应用测试补丁、准备辅助文件并运行测试。
 
 ~~~bash
-swebench eval Alex-cpu0814/SWE-bench_CLB \
-    -p logs/inference/clb-159/preds.json \
-    -i astrofrog__fast-histogram-clb-159 \
-    --run-id clb-159 \
+swebench eval scratch/local-swebench/dataset/SWE-bench_CLB \
+    -p logs/inference/fast-histogram-52/preds.json \
+    -i astrofrog__fast-histogram-52 \
+    --run-id fast-histogram-52 \
     --task-repo scratch/local-swebench/swe-bench-clb-tasks
 ~~~
 
-结果写入 `logs/evaluation/clb-159/results.json`。全部 `FAIL_TO_PASS` 和 `PASS_TO_PASS` 测试通过时，该题判为已修复。
+结果写入 `logs/evaluation/fast-histogram-52/results.json`。全部 `FAIL_TO_PASS` 和 `PASS_TO_PASS` 测试通过时，该题判为已修复。
 评测一批预测时，将 `-p` 指向批量预测文件并省略 `-i`。评测新一轮预测时使用新的 `--run-id`，避免复用上一次的报告。
 
 也可以提交自己的 `predictions.jsonl`。每行包含 `instance_id`、`model_name_or_path` 和统一 diff 格式的 `model_patch`。
@@ -96,10 +98,12 @@ swebench eval Alex-cpu0814/SWE-bench_CLB \
 
 ## 维护与导出
 
+新增任务镜像或重建旧镜像时，按 [CLB 任务镜像制作流程](image-build-workflow.md) 编写、构建和验收。
+
 修改构建或测试配置后，可重新生成指定任务的文件。省略 `--instance_ids` 会重新生成所有任务。`--check` 检查仓库中的生成文件是否与当前配置一致。
 
 ~~~bash
-dockerfile-gen --instance_ids astrofrog__fast-histogram-clb-159
+dockerfile-gen --instance_ids astrofrog__fast-histogram-52
 dockerfile-gen --check
 ~~~
 
@@ -110,11 +114,11 @@ dockerfile-gen --check
 ~~~bash
 docker build \
     --platform linux/amd64 \
-    -t clb-local/fast-histogram-159:source \
-    tasks/astrofrog__fast-histogram-clb-159
+    -t clb-local/fast-histogram-52:source \
+    tasks/astrofrog__fast-histogram-52
 ~~~
 
-构建需要访问各 Dockerfile 指定的镜像与依赖来源，例如 PyPI、GitHub、Maven Central 和系统包仓库，不调用模型 API。目前 72 条配方已完成迁移和静态检查；仅 Fast Histogram 159 完成源码构建验证，其余 71 条等待逐题构建和评测。Docker Hub 上已发布的镜像尚未替换。具体进度见[验证结果](validation.md)。
+构建需要访问各 Dockerfile 指定的镜像与依赖来源，例如 PyPI、GitHub、Maven Central 和系统包仓库，不调用模型 API。72 条配方已完成迁移和静态检查。已完成源码构建和评测的任务见[验证结果](validation.md)。
 
 `--for-publish` 在导出发布数据时执行 SWE-bench 的任务校验，并将实际的 `yutu0814/` 镜像地址写入 `image`。
 
