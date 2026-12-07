@@ -2,15 +2,15 @@
 
 [English](../README.md)
 
-SWE-bench CLB 是一个跨语言软件修复数据集，包含 72 个 Python–C 和 Java–C 任务。
+SWE-bench CLB 是一个跨语言软件修复数据集，包含 66 个 Python–C 和 Java–C 任务。
 模型从题面和固定版本的代码出发生成补丁，再由官方 SWE-bench 评测器运行测试。
 [Hugging Face 数据集](https://huggingface.co/datasets/Alex-cpu0814/SWE-bench_CLB) · [任务索引](../tasks/README.md)
 
 | 任务分组 | 数量 |
 | --- | ---: |
-| Python–C （上游测试）| 50 |
+| Python–C（上游测试） | 49 |
 | Java–C（作者编写的测试） | 11 |
-| Java–C（上游测试） | 11 |
+| Java–C（上游测试） | 6 |
 
 ## 安装
 
@@ -107,7 +107,7 @@ dockerfile-gen --instance_ids astrofrog__fast-histogram-52
 dockerfile-gen --check
 ~~~
 
-全部 72 条任务已提供源码构建 Dockerfile，从公开的系统或语言基础镜像开始，安装依赖并检出任务的 Base 提交，不再继承预构建的 CLB 镜像，也不需要本机源码或依赖归档。历史 Java 工具链和 JAR 从公开地址下载并校验 SHA-256；旧版 junixsocket 工具链已包含在 Docker 构建阶段中。评测辅助文件仍在 `eval.sh` 中提供。
+全部 66 条任务已提供源码构建 Dockerfile，从公开的系统或语言基础镜像开始，安装依赖并检出任务的 Base 提交，不再继承预构建的 CLB 镜像，也不需要本机源码或依赖归档。历史 Java 工具链和 JAR 从公开地址下载并校验 SHA-256；旧版 junixsocket 工具链已包含在 Docker 构建阶段中。评测辅助文件仍在 `eval.sh` 中提供。
 
 可使用独立的本地标签构建一题：
 
@@ -118,7 +118,7 @@ docker build \
     tasks/astrofrog__fast-histogram-52
 ~~~
 
-构建需要访问各 Dockerfile 指定的镜像与依赖来源，例如 PyPI、GitHub、Maven Central 和系统包仓库，不调用模型 API。72 条配方已完成迁移和静态检查。已完成源码构建和评测的任务见[验证结果](validation.md)。
+构建需要访问各 Dockerfile 指定的镜像与依赖来源，例如 PyPI、GitHub、Maven Central 和系统包仓库，不调用模型 API。全部 66 条配方已完成迁移和静态检查。已完成源码构建和评测的任务见[验证结果](validation.md)。
 
 `--for-publish` 在导出发布数据时执行 SWE-bench 的任务校验，并将实际的 `yutu0814/` 镜像地址写入 `image`。
 

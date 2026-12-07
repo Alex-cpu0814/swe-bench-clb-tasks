@@ -2,15 +2,15 @@
 
 [简体中文](docs/README.zh-CN.md)
 
-SWE-bench CLB is a cross-language software repair benchmark with 72 Python–C and Java–C tasks.
+SWE-bench CLB is a cross-language software repair benchmark with 66 Python–C and Java–C tasks.
 Models generate patches from task statements and fixed source revisions. The official SWE-bench evaluator runs the tests.
 [Hugging Face dataset](https://huggingface.co/datasets/Alex-cpu0814/SWE-bench_CLB) · [Task index](tasks/README.md)
 
 | Task group | Instances |
 | --- | ---: |
-| Python–C with upstream tests | 50 |
+| Python–C with upstream tests | 49 |
 | Java–C with CLB-authored tests | 11 |
-| Java–C with upstream tests | 11 |
+| Java–C with upstream tests | 6 |
 
 ## Install
 
@@ -105,7 +105,7 @@ dockerfile-gen --instance_ids astrofrog__fast-histogram-52
 dockerfile-gen --check
 ~~~
 
-All 72 tasks have source-build Dockerfiles. These start from public system or language images, install dependencies, and check out the task's Base commit. They do not inherit pre-built CLB images or require local source/dependency archives. Historical Java toolchains and JARs are downloaded from public URLs with SHA-256 checks; the legacy junixsocket toolchain is included as Docker build stages. Evaluation fixtures remain in `eval.sh`.
+All 66 tasks have source-build Dockerfiles. These start from public system or language images, install dependencies, and check out the task's Base commit. They do not inherit pre-built CLB images or require local source/dependency archives. Historical Java toolchains and JARs are downloaded from public URLs with SHA-256 checks; the legacy junixsocket toolchain is included as Docker build stages. Evaluation fixtures remain in `eval.sh`.
 
 To build one task under a separate local tag:
 
@@ -116,7 +116,7 @@ docker build \
     tasks/astrofrog__fast-histogram-52
 ~~~
 
-Builds require network access to the registries and dependency sources named in each Dockerfile, such as PyPI, GitHub, Maven Central, and OS package repositories. They do not call a model API. The 72 recipes have been migrated and statically checked. See [Validation results](docs/validation.md) for the individual source builds and evaluations completed so far.
+Builds require network access to the registries and dependency sources named in each Dockerfile, such as PyPI, GitHub, Maven Central, and OS package repositories. They do not call a model API. All 66 recipes have been migrated and statically checked. See [Validation results](docs/validation.md) for the individual source builds and evaluations completed so far.
 
 `--for-publish` runs the SWE-bench task check during export and writes the published `yutu0814/` addresses to `image`.
 
