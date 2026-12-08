@@ -39,9 +39,7 @@ python prepare_dataset.py -o scratch/local-swebench
 ~~~
 
 如果准备过较早版本，请指定一个新的输出目录，并把下方命令中的路径替换为该目录。要校验本地任务，运行 `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`。
-以下推理和评测命令使用本次导出的本地数据集，确保任务 ID 与本地仓库一致。任务 ID 优先采用上游修复 PR 编号，未核实到修复 PR 时采用 Issue 编号。[实例映射表](instance-id-map.tsv) 记录了旧 ID、v1 镜像摘要和 v2 镜像名。
-
-整套 v2 镜像发布后，可运行 `python prepare_dataset.py --rebuilt -o scratch/local-swebench-v2`。脚本会按新名称拉取本机缺少的镜像，再添加本地 `swebench/` 标签。
+以下推理和评测命令使用本次导出的本地数据集，确保任务 ID 与本地仓库一致。任务 ID 优先采用上游修复 PR 编号，未核实到修复 PR 时采用 Issue 编号。
 
 ## 验证参考补丁
 

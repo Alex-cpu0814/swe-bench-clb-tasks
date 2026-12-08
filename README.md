@@ -37,9 +37,7 @@ python prepare_dataset.py -o scratch/local-swebench
 ~~~
 
 Use a fresh output directory if you already prepared an older revision, and use that path in the commands below. To check the generated task repository, run `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`.
-Use the exported local dataset below so inference and evaluation use the IDs from this checkout. Task IDs end in the upstream fix PR number, or the issue number when no fix PR was verified. The [instance ID map](docs/instance-id-map.tsv) includes the original IDs, the v1 image digests, and the v2 image names.
-
-Use `python prepare_dataset.py --rebuilt -o scratch/local-swebench-v2` after the v2 image set is published. The command pulls missing images using the new names and adds the local `swebench/` tags.
+Use the exported local dataset below so inference and evaluation use the IDs from this checkout. Task IDs end in the upstream fix PR number, or the issue number when no fix PR was verified.
 
 ## Validate the reference patch
 

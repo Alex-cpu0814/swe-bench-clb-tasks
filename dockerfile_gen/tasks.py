@@ -36,7 +36,7 @@ def plan_updates(task_repo: Path, instance_ids: list[str] | None) -> tuple[int, 
             tests = json.loads((directory / "tests.json").read_text(encoding="utf-8"))
             test_nodes = tests["PASS_TO_PASS"] + tests["FAIL_TO_PASS"]
         generated = render_files(
-            name, metadata["cohort"], metadata["base_commit"], image, patch,
+            name, metadata.get("cohort"), metadata["base_commit"], image, patch,
             repo=metadata["repo"], project=project, test_nodes=test_nodes,
         )
         for filename, content in generated.items():

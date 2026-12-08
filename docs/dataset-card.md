@@ -17,28 +17,25 @@ configs:
 
 [简体中文使用说明](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/main/docs/README.zh-CN.md)
 
-SWE-bench CLB is a cross-language software repair benchmark for Python–C and Java–C projects. Its `default` configuration has one `test` split containing 72 tasks.
+SWE-bench CLB is a cross-language software repair benchmark for Python–C and Java–C projects. Its `default` configuration has one `test` split containing 66 cross-language tasks.
 
 | Task group | Instances |
 | --- | ---: |
-| Python–C | 50 |
+| Python–C with upstream tests | 49 |
 | Java–C with CLB-authored tests | 11 |
-| Java–C with upstream tests | 11 |
+| Java–C with upstream tests | 6 |
 
-The split contains 64 problem statements drawn from archived upstream issues and eight retained from the frozen CLB release. The [task index](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/main/tasks/README.md) identifies the language combination and test source for each instance.
-
-The source review documents the upstream records checked for the eight retained statements. [Archived source review](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/98b99d2d976f8368788d8613ff2710f5b54a655d/docs/pilot-task-review.md#source-review-for-eight-frozen-statements)
+The [task index](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/main/tasks/README.md) lists all 66 instances by language combination and test source.
 
 ## Dataset Structure
 
 The `test` split contains one row per repair task. Each row has these fields.
 
 ```text
-instance_id       (str)        Task ID in the form owner__repo-clb-NNN.
+instance_id       (str)        Task ID in the form owner__repo-N (upstream PR or issue number).
 repo              (str)        Upstream GitHub repository in owner/repo form.
 base_commit       (str)        Commit SHA at which the repair starts.
 version           (str)        CLB release identifier.
-cohort            (str)        Task group by language pair and test source.
 image             (str)        Published CLB image on Docker Hub.
 log_parser        (str)        Parser used to extract test results from logs.
 eval_type         (str)        Grading mode, set to pass_and_fail.
@@ -51,7 +48,7 @@ FAIL_TO_PASS      (list[str])  Tests expected to fail on Base and pass after rep
 PASS_TO_PASS      (list[str])  Tests expected to pass on Base and after repair.
 ```
 
-The `cohort` values `python50`, `java_author11`, and `java_upstream11` correspond to the three groups above, in that order. Images are published under `yutu0814/sweb.eval.x86_64.*:latest`.
+Images are published under `yutu0814/sweb.eval.x86_64.*:latest`.
 
 ## Install
 
@@ -74,20 +71,20 @@ Before running inference, run the preparation command on the same Docker host th
 python prepare_dataset.py -o scratch/local-swebench
 ```
 
-To check the generated task repository, run `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`. For inference and evaluation, you can also pass `scratch/local-swebench/dataset/SWE-bench_CLB` as the dataset.
+To check the generated task repository, run `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`. The inference and evaluation examples below use the exported dataset so their task IDs match this checkout.
 
 ## Validate the reference patch
 
 Run `--gold` on Fast Histogram 159 to check the image, tests, and scoring.
 
 ```bash
-swebench eval Alex-cpu0814/SWE-bench_CLB --gold \
-    -i astrofrog__fast-histogram-clb-159 \
-    --run-id clb-159-gold \
+swebench eval scratch/local-swebench/dataset/SWE-bench_CLB --gold \
+    -i astrofrog__fast-histogram-52 \
+    --run-id fast-histogram-52-gold \
     --task-repo scratch/local-swebench/swe-bench-clb-tasks
 ```
 
-Validation covers reference patches and unrelated control patches for all 72 tasks. [Validation results](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/main/docs/validation.md)
+Validation covers reference patches and unrelated control patches for all 66 tasks. [Validation results](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/main/docs/validation.md)
 
 ## Generate predictions
 
@@ -96,14 +93,14 @@ Follow the official guide to configure your provider and API credentials. [Model
 
 ```bash
 python -m pip install mini-swe-agent
-swebench infer Alex-cpu0814/SWE-bench_CLB \
+swebench infer scratch/local-swebench/dataset/SWE-bench_CLB \
     -m "$MODEL" \
-    --run-id clb-159 \
+    --run-id fast-histogram-52 \
     -w 1 \
-    -- --filter '^astrofrog__fast-histogram-clb-159$'
+    -- --filter '^astrofrog__fast-histogram-52$'
 ```
 
-The runner writes `logs/inference/clb-159/preds.json` and the task trajectory.
+The runner writes `logs/inference/fast-histogram-52/preds.json` and the task trajectory.
 
 ## Evaluation
 
@@ -112,10 +109,10 @@ With `--task-repo`, SWE-bench reads the tasks from the prepared local checkout, 
 Evaluate the prediction for Fast Histogram 159 generated above.
 
 ```bash
-swebench eval Alex-cpu0814/SWE-bench_CLB \
-    -p logs/inference/clb-159/preds.json \
-    -i astrofrog__fast-histogram-clb-159 \
-    --run-id clb-159 \
+swebench eval scratch/local-swebench/dataset/SWE-bench_CLB \
+    -p logs/inference/fast-histogram-52/preds.json \
+    -i astrofrog__fast-histogram-52 \
+    --run-id fast-histogram-52 \
     --task-repo scratch/local-swebench/swe-bench-clb-tasks
 ```
 

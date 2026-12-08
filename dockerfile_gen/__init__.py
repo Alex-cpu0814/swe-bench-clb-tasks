@@ -206,7 +206,14 @@ def render_files(
     delimiter = TEST_PATCH_DELIMITERS.get(instance_id, TEST_PATCH_DELIMITER)
     test = prepare_test_patch(instance_id, test_patch, delimiter=delimiter)
 
-    if cohort in python_c.COHORTS:
+    if cohort is None:
+        if instance_id in python_c.IMAGE_RECIPES:
+            language = python_c
+        elif instance_id in java_c.IMAGE_RECIPES:
+            language = java_c
+        else:
+            raise ValueError(f"Unknown language cohort for {instance_id}")
+    elif cohort in python_c.COHORTS:
         language = python_c
     elif cohort in java_c.COHORTS:
         language = java_c
