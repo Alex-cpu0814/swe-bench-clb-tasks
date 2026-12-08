@@ -6,6 +6,8 @@ SWE-bench CLB is a cross-language software repair benchmark with 66 Python–C a
 Models generate patches from task statements and fixed source revisions. The official SWE-bench evaluator runs the tests.
 [Hugging Face dataset](https://huggingface.co/datasets/Alex-cpu0814/SWE-bench_CLB) · [Task index](tasks/README.md)
 
+Predictions made against the [historical 72-task dataset](https://huggingface.co/datasets/Alex-cpu0814/SWE-bench_CLB/tree/6814e83d0ddb3437fdb58fe6955b650dac5a32f0) use legacy IDs and should be scored against that revision.
+
 | Task group | Instances |
 | --- | ---: |
 | Python–C with upstream tests | 49 |
@@ -30,13 +32,14 @@ The `-e` flag lets the generator use the code in your working tree. Run the rema
 ## Prepare local images
 
 Run the preparation command on the same Docker host that will run inference. The `image` field records the published Docker Hub address.
-The script pulls any missing CLB images from `yutu0814/` and adds the local `swebench/` tags that mini-SWE-agent derives from task IDs. Both tags refer to the same image.
+The script refreshes the published CLB image tags from `yutu0814/` and adds the local `swebench/` tags that mini-SWE-agent derives from task IDs. Docker reuses layers it already has.
 
 ~~~bash
 python prepare_dataset.py -o scratch/local-swebench
 ~~~
 
 Use a fresh output directory if you already prepared an older revision, and use that path in the commands below. To check the generated task repository, run `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`.
+To reuse locally cached source images and pull only missing ones, pass `--use-cached-images`.
 Use the exported local dataset below so inference and evaluation use the IDs from this checkout. Task IDs end in the upstream fix PR number, or the issue number when no fix PR was verified.
 
 ## Validate the reference patch
@@ -71,7 +74,7 @@ Use `-w` to set how many tasks run concurrently during inference.
 
 ## Evaluate model patches
 
-With `--task-repo`, SWE-bench reads the tasks from the prepared local checkout, validates it, and checks or builds the required images from its Dockerfiles. The evaluator then starts a fresh container and applies the candidate patch. Next, `eval.sh` applies the test patch, writes the evaluation fixtures, and runs the tests.
+The examples use `--task-repo` to rebuild the required images from the prepared checkout's Dockerfiles. Omit it to evaluate against the images from local preparation. The evaluator applies the candidate patch in a fresh container, and `eval.sh` applies the test patch and runs the tests.
 
 ~~~bash
 swebench eval scratch/local-swebench/dataset/SWE-bench_CLB \

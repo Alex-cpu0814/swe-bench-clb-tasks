@@ -1,5 +1,5 @@
 name: SWE-bench CLB
-description: "Evaluate software repair on 72 tasks involving Python–C and Java–C interactions."
+description: "Evaluate software repair on 66 tasks involving Python–C and Java–C interactions."
 evaluation_framework: swe-bench
 tasks:
   - id: clb_swe_bench_%_resolved

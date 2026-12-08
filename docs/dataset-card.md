@@ -26,6 +26,7 @@ SWE-bench CLB is a cross-language software repair benchmark for Python–C and J
 | Java–C with upstream tests | 6 |
 
 The [task index](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/main/tasks/README.md) lists all 66 instances by language combination and test source.
+Predictions with legacy IDs can be evaluated against the [historical 72-task revision](https://huggingface.co/datasets/Alex-cpu0814/SWE-bench_CLB/tree/6814e83d0ddb3437fdb58fe6955b650dac5a32f0).
 
 ## Dataset Structure
 
@@ -65,13 +66,14 @@ python -m pip install -e .
 
 ## Prepare local images
 
-Before running inference, run the preparation command on the same Docker host that will run mini-SWE-agent. The command pulls missing CLB images from `yutu0814/` and gives the same images the local `swebench/` tags that mini-SWE-agent derives from task IDs.
+Before running inference, run the preparation command on the same Docker host that will run mini-SWE-agent. The command refreshes the published tags from `yutu0814/` and assigns the local `swebench/` tags that mini-SWE-agent derives from task IDs.
 
 ```bash
 python prepare_dataset.py -o scratch/local-swebench
 ```
 
 To check the generated task repository, run `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`. The inference and evaluation examples below use the exported dataset so their task IDs match this checkout.
+Pass `--use-cached-images` to reuse local source images and pull only missing ones.
 
 ## Validate the reference patch
 
@@ -84,7 +86,7 @@ swebench eval scratch/local-swebench/dataset/SWE-bench_CLB --gold \
     --task-repo scratch/local-swebench/swe-bench-clb-tasks
 ```
 
-Validation covers reference patches and unrelated control patches for all 66 tasks. [Validation results](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/main/docs/validation.md)
+The validation records distinguish the checks over the current 66 tasks from historical runs and individual Gold and Base results. [Validation results](https://github.com/Alex-cpu0814/swe-bench-clb-tasks/blob/main/docs/validation.md)
 
 ## Generate predictions
 

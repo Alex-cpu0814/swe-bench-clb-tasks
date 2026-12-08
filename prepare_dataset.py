@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 import docker
 import pyarrow as pa
 import pyarrow.parquet as pq
-from docker.errors import DockerException
+from docker.errors import DockerException, ImageNotFound
 from swebench.task.checks import expected_image
 from swebench.task.publish import write_parquets
 from swebench.task.repo import dump_yaml, load_yaml, task_dirs
@@ -36,23 +36,23 @@ def copy_tasks(repo: Path, checkout: Path) -> dict[str, str]:
     return images
 
 
-def tag_images(images: dict[str, str]) -> None:
+def tag_images(images: dict[str, str], *, use_cached_images: bool = False) -> None:
     with closing(docker.from_env(timeout=180)) as client:
-        cached = {
-            tag: image["Id"]
-            for image in client.api.images()
-            for tag in image.get("RepoTags") or []
-        }
         for index, (instance_id, source) in enumerate(images.items(), start=1):
             alias = expected_image(instance_id)
             print(f"[{index}/{len(images)}] {source} -> {alias}", flush=True)
-            image_id = cached.get(source)
-            if image_id is None:
-                image_id = client.images.pull(source, platform="linux/amd64").id
-            if cached.get(alias) != image_id:
-                image = client.images.get(image_id)
-                if not image.tag(alias) or client.images.get(alias).id != image_id:
-                    raise RuntimeError(f"Alias does not refer to the source image: {alias}")
+            image = None
+            if use_cached_images:
+                try:
+                    image = client.images.get(source)
+                except ImageNotFound:
+                    pass
+            if image is None:
+                image = client.images.pull(source, platform="linux/amd64")
+            if (image.attrs.get("Os"), image.attrs.get("Architecture")) != ("linux", "amd64"):
+                raise RuntimeError(f"Expected a linux/amd64 image: {source}")
+            if not image.tag(alias) or client.images.get(alias).id != image.id:
+                raise RuntimeError(f"Alias does not refer to the source image: {alias}")
 
 
 def export_for_publish(
@@ -76,7 +76,13 @@ def main() -> int:
         "--for-publish", action="store_true",
         help="Export data with the public Docker Hub image addresses",
     )
+    parser.add_argument(
+        "--use-cached-images", action="store_true",
+        help="Reuse local source tags and pull only missing images",
+    )
     options = parser.parse_args()
+    if options.for_publish and options.use_cached_images:
+        parser.error("--use-cached-images only applies to local preparation")
     repo = Path(__file__).resolve().parent
     output = options.output.resolve()
     if not options.for_publish and output.exists():
@@ -93,7 +99,7 @@ def main() -> int:
                 export_for_publish(repo, checkout, output, images)
             else:
                 write_parquets(checkout, staging / "dataset")
-                tag_images(images)
+                tag_images(images, use_cached_images=options.use_cached_images)
                 staging.rename(output)
                 print(f"Task repository: {output / 'swe-bench-clb-tasks'}")
                 print(f"Dataset: {output / 'dataset' / DATASET_NAME}")

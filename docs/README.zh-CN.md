@@ -31,15 +31,16 @@ python -m pip install -e .
 ## 准备本地镜像
 
 运行推理前，请在**同一台 Docker 主机**上执行准备命令。`image` 记录实际发布在 Docker Hub 的地址。
-脚本从 `yutu0814/` 拉取本机缺少的镜像，并添加 mini-SWE-agent 根据任务 ID 推导出的 `swebench/` 本地标签。
-两个标签引用同一个镜像。
+脚本从 `yutu0814/` 刷新发布标签，并添加 mini-SWE-agent 根据任务 ID 推导出的 `swebench/` 本地标签。Docker 会复用已有镜像层。
 
 ~~~bash
 python prepare_dataset.py -o scratch/local-swebench
 ~~~
 
 如果准备过较早版本，请指定一个新的输出目录，并把下方命令中的路径替换为该目录。要校验本地任务，运行 `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`。
+如需复用本地源镜像、只拉取缺少的镜像，添加 `--use-cached-images`。
 以下推理和评测命令使用本次导出的本地数据集，确保任务 ID 与本地仓库一致。任务 ID 优先采用上游修复 PR 编号，未核实到修复 PR 时采用 Issue 编号。
+使用旧 ID 的预测应在[历史 72 题数据集](https://huggingface.co/datasets/Alex-cpu0814/SWE-bench_CLB/tree/6814e83d0ddb3437fdb58fe6955b650dac5a32f0)对应的版本上评分。
 
 ## 验证参考补丁
 
@@ -73,7 +74,7 @@ swebench infer scratch/local-swebench/dataset/SWE-bench_CLB \
 
 ## 评测模型补丁
 
-指定 `--task-repo` 后，SWE-bench 从准备好的本地副本读取任务，校验任务文件，并按其中的 Dockerfile 检查或构建镜像。随后评测器启动新容器并应用候选补丁，`eval.sh` 再应用测试补丁、准备辅助文件并运行测试。
+示例通过 `--task-repo` 按准备目录中的 Dockerfile 重建所需镜像。省略该选项即可使用准备阶段拉取的镜像。随后评测器在新容器中应用候选补丁，`eval.sh` 再应用测试补丁并运行测试。
 
 ~~~bash
 swebench eval scratch/local-swebench/dataset/SWE-bench_CLB \

@@ -4,9 +4,11 @@
 
 当前主仓库收录 **66** 条跨语言（Python–C / Java–C）软件修复任务（Python–C 上游测试 49 题、Java–C 作者测试 11 题、Java–C 上游测试 6 题），所有任务的 `task.yaml` 均已对齐 SWE-bench 5.0.2 官方 9 字段标准 YAML 格式，且 66/66 对应 Docker Hub v2 镜像（`yutu0814/sweb.eval.x86_64.<instance_id>:latest`）已全部在线核验通过：
 
-- `swebench dataset check`：通过（`swe-bench-clb-tasks looks well formed`）
+- `swebench dataset check`：通过，校验对象为 `prepare_dataset.py` 生成的任务副本。副本使用 SWE-bench 官方检查器要求的 `swebench/` 本地镜像名。
 - `dockerfile-gen --check`：通过（`Checked 66 tasks, 0 files differ.`）
 - `prepare_dataset.py --for-publish`：导出 `test.parquet` 共 66 行，精确包含官方 14 列
+
+`ninia__jep-79` 的正式评分包含 1 项 F2P，P2P 有意留空。依赖相同启动路径的上游测试在 Base 上无法稳定通过，因此未纳入 P2P。下文的 130 项回归通过属于早期 Gold 镜像的历史验收。
 
 ### 近期新增与补齐镜像双验证记录（SWE-bench 5.0.2）
 
