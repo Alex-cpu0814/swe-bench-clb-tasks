@@ -92,21 +92,6 @@ PYGAME_SDL2_XVFB_IMAGE = {
 }
 
 IMAGE_RECIPES = {
-    "astrofrog__fast-histogram-21": {
-        **FAST_HISTOGRAM_BASE,
-        "environment_setup": r"""ENV PYTHONUNBUFFERED=1 LC_ALL=C.UTF-8 LANG=C.UTF-8 PYTHONPATH=/testbed
-
-RUN python -m pip install --no-cache-dir \
-    pip==21.3.1 setuptools==59.6.0 wheel==0.37.1 \
-    numpy==1.14.5 pytest==3.6.3 hypothesis==3.66.32 coverage==4.5.1 \
-    attrs==19.3.0 py==1.5.4 pluggy==0.6.0 atomicwrites==1.1.5 \
-    more-itertools==4.2.0 six==1.11.0 sortedcontainers==2.1.0""",
-        "before_remote_remove": BUSTER_GIT_CLEANUP,
-        "project_setup": r"""python setup.py build_ext --inplace --force
-python -c 'import fast_histogram as pkg, fast_histogram._histogram_core as native, numpy; print(pkg.__version__, numpy.__version__, native.__file__); assert pkg.__version__ == "0.5.dev0"; assert numpy.__version__ == "1.14.5"; assert native.__file__.startswith("/testbed/fast_histogram/_histogram_core.")'
-git checkout HEAD -- .
-printf '%s\n' '/build/' '**/__pycache__/' '*.pyc' '*.so' '/fast_histogram.egg-info/' >> .git/info/exclude""",
-    },
     "astrofrog__fast-histogram-52": {
         **FAST_HISTOGRAM_BASE,
         "environment_setup": r"""ENV PYTHONUNBUFFERED=1 LC_ALL=C.UTF-8 LANG=C.UTF-8 PYTHONPATH=/testbed
@@ -243,14 +228,6 @@ cp src_py/freesansbold.ttf /testbed/build/local/pygame/freesansbold.ttf
 python -c 'import pygame, pygame.event; print(pygame.version.ver, pygame.get_sdl_version()); assert pygame.version.ver == "1.9.5.dev0"; assert pygame.event.__file__.startswith("/testbed/build/local/pygame/")'
 git checkout HEAD -- .""",
     },
-    "pygame__pygame-515": {
-        **PYGAME_SDL2_XVFB_IMAGE,
-        "project_setup": r"""python setup.py -auto -sdl2 -config
-python setup.py build --build-lib /testbed/build/local --build-temp /testbed/build/temp --force
-cp src_py/freesansbold.ttf /testbed/build/local/pygame/freesansbold.ttf
-python -c 'import pygame, pygame.draw; print(pygame.version.ver, pygame.get_sdl_version()); assert pygame.version.ver == "1.9.5.dev0"; assert pygame.draw.__file__.startswith("/testbed/build/local/pygame/")'
-git checkout HEAD -- .""",
-    },
     "pygame__pygame-180": {
         **PYGAME_SDL2_IMAGE,
         "system_packages": (
@@ -284,7 +261,6 @@ RUN printf '%s\n' '#!/bin/sh' 'case "$1" in' \
         "pygame.surface", "pygame._freetype",
     ),
 }
-IMAGE_RECIPES["pygame__pygame-243"] = IMAGE_RECIPES["pygame__pygame-242"]
 IMAGE_RECIPES["pygame__pygame-93"] = {
     **IMAGE_RECIPES["pygame__pygame-180"],
     "project_setup": IMAGE_RECIPES["pygame__pygame-180"]["project_setup"].replace("1.9.2a0", "1.9.2pre"),
@@ -372,35 +348,14 @@ git checkout HEAD -- .
 printf '%s\n' '/build/' '**/__pycache__/' '*.pyc' '*.so' '/src/Pillow.egg-info/' >> .git/info/exclude""",
 }
 IMAGE_RECIPES["python-pillow__pillow-6874"] = IMAGE_RECIPES["python-pillow__pillow-7257"]
-IMAGE_RECIPES["python-pillow__pillow-5633"] = {
+IMAGE_RECIPES["python-pillow__pillow-2634"] = {
     **IMAGE_RECIPES["python-pillow__pillow-7257"],
     "system_packages": (*IMAGE_RECIPES["python-pillow__pillow-7257"]["system_packages"], "libopenjp2-7-dev", "libtiff-dev"),
-    "project_setup": IMAGE_RECIPES["python-pillow__pillow-7257"]["project_setup"].replace(
-        '("jpg", "zlib", "freetype2")', '("jpg", "zlib", "freetype2", "jpg_2000", "libtiff")',
-    ),
-}
-IMAGE_RECIPES["python-pillow__pillow-5613"] = IMAGE_RECIPES["python-pillow__pillow-5633"]
-IMAGE_RECIPES["python-pillow__pillow-5408"] = IMAGE_RECIPES["python-pillow__pillow-5633"]
-IMAGE_RECIPES["python-pillow__pillow-5274"] = {
-    **IMAGE_RECIPES["python-pillow__pillow-5633"],
-    "environment_setup": IMAGE_RECIPES["python-pillow__pillow-5633"]["environment_setup"] + "\n\nRUN python -m pip install --no-cache-dir pytest-forked==1.6.0 py==1.11.0",
-}
-IMAGE_RECIPES["python-pillow__pillow-2634"] = {
-    **IMAGE_RECIPES["python-pillow__pillow-5633"],
     "environment_setup": "ENV PYTHONUNBUFFERED=1 LC_ALL=C.UTF-8 PYTHONPATH=/testbed:/testbed/Tests MAX_CONCURRENCY=4\n\n"
         + PYGAME_SDL2_IMAGE["environment_setup"].split("\n\n", 1)[1],
-    "project_setup": IMAGE_RECIPES["python-pillow__pillow-5633"]["project_setup"].replace("/testbed/src/PIL/", "/testbed/PIL/"),
-}
-IMAGE_RECIPES["python-pillow__pillow-574"] = {
-    **IMAGE_RECIPES["python-pillow__pillow-2634"],
-    "environment_setup": IMAGE_RECIPES["python-pillow__pillow-2634"]["environment_setup"]
-        + "\n\nRUN <<'EOF_NATIVE_TESTER'\nmkdir -p /opt\ncat > /opt/pillow-native-tester.patch <<'PATCH_NATIVE_TESTER'\n"
-        + files(__package__).joinpath("fixtures/python-pillow__pillow/574/native-tester.patch").read_text()
-        + "PATCH_NATIVE_TESTER\nEOF_NATIVE_TESTER",
-    "project_setup": r"""python setup.py build_ext --inplace --force
-python -c 'import PIL; from PIL import Image; print(PIL.PILLOW_VERSION, Image.core.__file__); assert Image.core.PILLOW_VERSION == PIL.PILLOW_VERSION; assert Image.core.__file__.startswith("/testbed/PIL/")'
-git checkout HEAD -- .
-printf '%s\n' '/build/' '**/__pycache__/' '*.pyc' '*.so' '/Pillow.egg-info/' >> .git/info/exclude""",
+    "project_setup": IMAGE_RECIPES["python-pillow__pillow-7257"]["project_setup"].replace(
+        '("jpg", "zlib", "freetype2")', '("jpg", "zlib", "freetype2", "jpg_2000", "libtiff")',
+    ).replace("/testbed/src/PIL/", "/testbed/PIL/"),
 }
 IMAGE_RECIPES["scipy__scipy-14327"] = {
     "base_image": PYGAME_SDL2_IMAGE["base_image"],
@@ -529,31 +484,6 @@ git checkout HEAD -- .
 rm -f scipy/integrate/_dop-f2pywrappers.f scipy/integrate/lsoda-f2pywrappers.f scipy/integrate/vode-f2pywrappers.f
 printf '%s\n' '/build/' '**/__pycache__/' '*.pyc' '*.so' '/scipy.egg-info/' >> .git/info/exclude""",
 }
-IMAGE_RECIPES["spglib__spglib-195"] = {
-    "base_image": "public.ecr.aws/docker/library/python:3.8.20-bullseye@sha256:11da1db2f485e2560be9817f92932a29f68fefc332b0167e8c51ae308ee23337",
-    "shallow_checkout": True,
-    "apt_install_options": ("--no-install-recommends",),
-    "apt_setup": r"""RUN sed -i '/bullseye-security/d; s|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.list && \
-    printf '%s\n' 'Acquire::Retries "5";' 'APT::Update::Error-Mode "any";' > /etc/apt/apt.conf.d/80retries""",
-    "system_packages": ("build-essential",),
-    "environment_setup": r"""ENV PYTHONUNBUFFERED=1 LC_ALL=C.UTF-8 LANG=C.UTF-8
-
-RUN python -m pip install --no-cache-dir --timeout 60 --retries 5 cmake==3.22.6
-
-RUN git init /opt/googletest \
-    && cd /opt/googletest \
-    && git remote add origin https://github.com/google/googletest.git \
-    && git fetch --depth=1 --no-tags origin 58d77fa8070e8cec2dc1ed015d66b454c8d78850 \
-    && git checkout --detach FETCH_HEAD \
-    && git remote remove origin \
-    && test "$(git rev-parse HEAD)" = 58d77fa8070e8cec2dc1ed015d66b454c8d78850""",
-    "project_setup": r"""cmake -S test -B build -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/opt/googletest
-cmake --build build --target test_magnetic_symmetry --parallel 2
-test -x /testbed/build/test_magnetic_symmetry
-/testbed/build/test_magnetic_symmetry --gtest_list_tests
-printf '%s\n' '/build/' >> .git/info/exclude""",
-}
-IMAGE_RECIPES["spglib__spglib-187"] = IMAGE_RECIPES["spglib__spglib-195"]
 IMAGE_RECIPES["tskit-dev__tskit-637"] = {
     "base_image": "public.ecr.aws/docker/library/python:3.8.20-bullseye@sha256:11da1db2f485e2560be9817f92932a29f68fefc332b0167e8c51ae308ee23337",
     "shallow_checkout": True,
@@ -627,26 +557,19 @@ NUMPY_RUNTESTS_SLOW_COMMAND = NUMPY_RUNTESTS_COMMAND.replace(
 JPY_UNITTEST_COMMAND = "python2.7 /opt/clb/run_unittest.py"
 NO_TEST_NODE_APPEND = {
     "ultrajson__ultrajson-441",
-    "spglib__spglib-187",
-    "spglib__spglib-195",
-    "python-pillow__pillow-574",
     "python-pillow__pillow-2634",
     "cheetahtemplate3__cheetah3-26", "ghaering__pysqlite-33",
     "sergey-dryabzhinsky__python-zstd-26", "sergey-dryabzhinsky__python-zstd-96",
     "numpy__numpy-16351", "numpy__numpy-1523",
     "pygame__pygame-2398", "pygame__pygame-2927", "pygame__pygame-702", "pygame__pygame-804",
-    "pygame__pygame-515",
     "pygame__pygame-180",
     "pygame__pygame-242",
-    "pygame__pygame-243",
     "pygame__pygame-93",
 }
 MULTILINGUAL_STYLE_TESTS = {
     "ultrajson__ultrajson-441",
     "ultrajson__ultrajson-426",
     "tskit-dev__tskit-637",
-    "spglib__spglib-187",
-    "spglib__spglib-195",
     "scipy__scipy-4143",
     "scipy__scipy-1269",
     "scipy__scipy-8822",
@@ -654,12 +577,7 @@ MULTILINGUAL_STYLE_TESTS = {
     "scipy__scipy-12703",
     "scipy__scipy-13095",
     "scipy__scipy-14327",
-    "python-pillow__pillow-574",
     "python-pillow__pillow-2634",
-    "python-pillow__pillow-5274",
-    "python-pillow__pillow-5408",
-    "python-pillow__pillow-5613",
-    "python-pillow__pillow-5633",
     "python-pillow__pillow-6874",
     "python-pillow__pillow-7257",
     "pygobject__pycairo-42",
@@ -668,7 +586,6 @@ MULTILINGUAL_STYLE_TESTS = {
     "pygobject__pycairo-50",
     "pygobject__pycairo-48",
     "astrofrog__fast-histogram-52",
-    "astrofrog__fast-histogram-21",
     "bcdev__jpy-52",
     "bcdev__jpy-54",
     "cheetahtemplate3__cheetah3-26",
@@ -687,18 +604,14 @@ MULTILINGUAL_STYLE_TESTS = {
     "pygame__pygame-2927",
     "pygame__pygame-702",
     "pygame__pygame-804",
-    "pygame__pygame-515",
     "pygame__pygame-180",
     "pygame__pygame-242",
-    "pygame__pygame-243",
     "pygame__pygame-93",
 }
 GUARDED_MULTILINGUAL_SETUP = {
     "ultrajson__ultrajson-441",
     "ultrajson__ultrajson-426",
     "tskit-dev__tskit-637",
-    "spglib__spglib-187",
-    "spglib__spglib-195",
     "scipy__scipy-4143",
     "scipy__scipy-1269",
     "scipy__scipy-8822",
@@ -706,12 +619,7 @@ GUARDED_MULTILINGUAL_SETUP = {
     "scipy__scipy-12703",
     "scipy__scipy-13095",
     "scipy__scipy-14327",
-    "python-pillow__pillow-574",
     "python-pillow__pillow-2634",
-    "python-pillow__pillow-5274",
-    "python-pillow__pillow-5408",
-    "python-pillow__pillow-5613",
-    "python-pillow__pillow-5633",
     "python-pillow__pillow-6874",
     "python-pillow__pillow-7257",
     "pygobject__pycairo-42",
@@ -730,31 +638,19 @@ GUARDED_MULTILINGUAL_SETUP = {
     "pygame__pygame-2927",
     "pygame__pygame-702",
     "pygame__pygame-804",
-    "pygame__pygame-515",
     "pygame__pygame-180",
     "pygame__pygame-242",
-    "pygame__pygame-243",
     "pygame__pygame-93",
 }
 DIRECT_TEST_TRACKED_FILES = {
-    "python-pillow__pillow-574": {"Tests/run.py", "Tests/tester.py"},
     "pygame__pygame-180": {"test/test_utils/unittest.py"},
     "pygame__pygame-242": {"test/test_utils/unittest.py"},
-    "pygame__pygame-243": {"test/test_utils/unittest.py"},
     "pygame__pygame-93": {"test/test_utils/unittest.py"},
 }
 DIRECT_TEST_BUILDS = {
     "ultrajson__ultrajson-441": "python setup.py build_ext -i --force",
     "ultrajson__ultrajson-426": "python setup.py build_ext -i --force",
     "tskit-dev__tskit-637": "(cd python && python setup.py build_ext --inplace)",
-    "spglib__spglib-187": (
-        "(cmake -S test -B build -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/opt/googletest && "
-        "cmake --build build --target test_magnetic_symmetry --parallel 2)"
-    ),
-    "spglib__spglib-195": (
-        "(cmake -S test -B build -DFETCHCONTENT_SOURCE_DIR_GOOGLETEST=/opt/googletest && "
-        "cmake --build build --target test_magnetic_symmetry --parallel 2)"
-    ),
     "scipy__scipy-4143": "python setup.py build_ext --inplace -j 4",
     "scipy__scipy-1269": SCIPY_1269_BUILD,
     "scipy__scipy-8822": "python setup.py build_ext --inplace -j 4",
@@ -762,12 +658,7 @@ DIRECT_TEST_BUILDS = {
     "scipy__scipy-12703": "python setup.py build_ext --inplace -j 4",
     "scipy__scipy-13095": "python setup.py build_ext --inplace -j 4",
     "scipy__scipy-14327": "python setup.py build_ext --inplace -j 4",
-    "python-pillow__pillow-574": "(git apply /opt/pillow-native-tester.patch && python setup.py build_ext --inplace --force)",
     "python-pillow__pillow-2634": "python setup.py build_ext --inplace --force",
-    "python-pillow__pillow-5274": "python setup.py build_ext --inplace --force",
-    "python-pillow__pillow-5408": "python setup.py build_ext --inplace --force",
-    "python-pillow__pillow-5613": "python setup.py build_ext --inplace --force",
-    "python-pillow__pillow-5633": "python setup.py build_ext --inplace --force",
     "python-pillow__pillow-6874": "python setup.py build_ext --inplace --force",
     "python-pillow__pillow-7257": "python setup.py build_ext --inplace --force",
     "pygobject__pycairo-42": "python setup.py build_ext --inplace --force",
@@ -782,10 +673,6 @@ DIRECT_TEST_BUILDS = {
         "    python setup.py build --build-lib /testbed/build/local --build-temp /testbed/build/temp --force &&\n"
         "    cp lib/freesansbold.ttf /testbed/build/local/pygame/freesansbold.ttf)"
     ),
-    "pygame__pygame-515": (
-        "(python setup.py build --build-lib /testbed/build/local --build-temp /testbed/build/temp --force &&\n"
-        "    cp src_py/freesansbold.ttf /testbed/build/local/pygame/freesansbold.ttf)"
-    ),
     "pygame__pygame-804": (
         "(python setup.py build --build-lib /testbed/build/local --build-temp /testbed/build/temp --force &&\n"
         "    cp src_py/freesansbold.ttf /testbed/build/local/pygame/freesansbold.ttf)"
@@ -797,7 +684,6 @@ DIRECT_TEST_BUILDS = {
         "    cp src_py/freesansbold.ttf /testbed/build/local/pygame/freesansbold.ttf)"
     ),
     "astrofrog__fast-histogram-52": FAST_HISTOGRAM_BUILD,
-    "astrofrog__fast-histogram-21": FAST_HISTOGRAM_BUILD,
     "bcdev__jpy-52": f"({JPY_MAVEN_BUILD})",
     "bcdev__jpy-54": f"({JPY_MAVEN_BUILD})",
     "bcdev__jpy-64": f"({JPY_MAVEN_BUILD.replace('python2.7', 'python3')})",
@@ -834,32 +720,6 @@ DIRECT_TEST_COMMANDS = {
     )),
     "ultrajson__ultrajson-426": "python -m pytest -c /dev/null --rootdir=/testbed -p no:cacheprovider -vv --color=no -o console_output_style=classic",
     "tskit-dev__tskit-637": "python -m pytest -c /dev/null --rootdir=/testbed -p no:cacheprovider -vv --color=no -o console_output_style=classic",
-    "spglib__spglib-187": r"""ulimit -c 0
-rc=0
-for t in \
-    test_magnetic_symmetry.test_spg_get_magnetic_symmetry_from_database \
-    test_magnetic_symmetry.test_spg_get_magnetic_spacegroup_type \
-    test_magnetic_symmetry.test_spg_get_magnetic_dataset_type4 \
-    test_magnetic_symmetry.test_spg_get_symmetry_with_tensors_rough_symprec; do
-    /testbed/build/test_magnetic_symmetry --gtest_filter="$t" 2>&1 || {
-        rc=$?
-        printf '[  FAILED  ] %s (0 ms)\n' "$t"
-    }
-done
-exit "$rc" """,
-    "spglib__spglib-195": r"""ulimit -c 0
-rc=0
-for t in \
-    test_magnetic_symmetry.test_spg_get_magnetic_symmetry_from_database \
-    test_magnetic_symmetry.test_spg_get_magnetic_spacegroup_type \
-    test_magnetic_symmetry.test_spg_get_magnetic_dataset_type4 \
-    test_magnetic_symmetry.test_spg_get_symmetry_with_tensors_rough_mag_symprec; do
-    /testbed/build/test_magnetic_symmetry --gtest_filter="$t" 2>&1 || {
-        rc=$?
-        printf '[  FAILED  ] %s (0 ms)\n' "$t"
-    }
-done
-exit "$rc" """,
     "scipy__scipy-4143": "python -m pytest --forked -vv --color=no -o console_output_style=classic",
     "scipy__scipy-1269": "cd build/py3k && python -m pytest --forked -vv --color=no -o console_output_style=classic",
     "scipy__scipy-8822": "python -m pytest -n 1 -vv --color=no -o console_output_style=classic",
@@ -867,13 +727,6 @@ exit "$rc" """,
     "scipy__scipy-12703": "python -m pytest -vv --color=no -o console_output_style=classic",
     "scipy__scipy-13095": "python -m pytest -vv --color=no -o console_output_style=classic -W ignore::DeprecationWarning",
     "scipy__scipy-14327": "python -m pytest --forked -vv --color=no -o console_output_style=classic",
-    "python-pillow__pillow-574": " \\\n    ".join((
-        "python Tests/run.py",
-        "Tests/test_image_convert.py::test_default", "Tests/test_image_convert.py::test_8bit",
-        "Tests/test_image_quantize.py::test_octree_quantize", "Tests/test_image_convert.py::test_rgba_p",
-        "Tests/test_image_convert.py::test_trns_p", "Tests/test_image_convert.py::test_trns_l",
-        "Tests/test_image_convert.py::test_trns_RGB", "Tests/test_image_quantize.py::test_rgba_quantize",
-    )),
     "python-pillow__pillow-2634": r"""rc=0
 for t in \
     Tests.test_imagefont.TestImageFont.test_default_font \
@@ -883,10 +736,6 @@ for t in \
     python -m unittest -v "$t" 2>&1 || rc=$?
 done
 exit "$rc" """,
-    "python-pillow__pillow-5274": "python -m pytest --forked -vv --color=no -o console_output_style=classic",
-    "python-pillow__pillow-5408": "python -m pytest -vv --color=no -o console_output_style=classic",
-    "python-pillow__pillow-5613": "python -m pytest -vv --color=no -o console_output_style=classic",
-    "python-pillow__pillow-5633": "python -m pytest -vv --color=no -o console_output_style=classic",
     "python-pillow__pillow-6874": "python -m pytest -vv --color=no -o console_output_style=classic",
     "python-pillow__pillow-7257": "python -m pytest -vv --color=no -o console_output_style=classic",
     "pygobject__pycairo-42": "python -m pytest -vv --color=no",
@@ -901,13 +750,6 @@ exit "$rc" """,
         "test.surface_test.SurfaceTypeTest.test_get_bytesize",
         "test.surface_test.SurfaceTypeTest.test_get_rect",
         "test.surface_test.SurfaceBlendTest.test_blit_blend_big_rect 2>&1",
-    )),
-    "pygame__pygame-243": " \\\n    ".join((
-        "python -m test.test_utils.unittest -v",
-        "test.freetype_test.FreeTypeFontTest.test_freetype_Font_get_rect",
-        "test.freetype_test.FreeTypeFontTest.test_freetype_Font_render_mono",
-        "test.freetype_test.FreeTypeFontTest.test_issue_242",
-        "test.freetype_test.FreeTypeFontTest.test_issue_243 2>&1",
     )),
     "pygame__pygame-242": " \\\n    ".join((
         "python -m test.test_utils.unittest -v",
@@ -930,13 +772,6 @@ if [[ "$test_status" -eq 134 || "$test_status" -eq 139 ]] &&
 fi
 exit "$test_status"
 """,
-    "pygame__pygame-515": " \\\n    ".join((
-        "xvfb-run -a python -c 'import unittest; unittest.main(module=None, testRunner=unittest.TextTestRunner(verbosity=2, descriptions=False))'",
-        "test.draw_test.DrawPolygonTest.test_draw_square",
-        "test.draw_test.DrawPolygonTest.test_draw_diamond",
-        "test.draw_test.DrawPolygonTest.test_draw_symetric_cross",
-        "test.draw_test.DrawPolygonTest.test_illumine_shape 2>&1",
-    )),
     "pygame__pygame-804": " \\\n    ".join((
         "xvfb-run -a python -c 'import unittest; unittest.main(module=None, testRunner=unittest.TextTestRunner(verbosity=2, descriptions=False))'",
         "test.event_test.EventModuleTest.test_get",
@@ -966,7 +801,6 @@ exit "$test_status"
         "test.time_test.TimeModuleTest.test_set_timer 2>&1",
     )),
     "astrofrog__fast-histogram-52": PYTEST_COMMAND,
-    "astrofrog__fast-histogram-21": PYTEST_COMMAND + " -p no:warnings --hypothesis-show-statistics",
     "bcdev__jpy-52": JPY_UNITTEST_COMMAND,
     "bcdev__jpy-54": JPY_UNITTEST_COMMAND,
     "bcdev__jpy-64": JPY_UNITTEST_COMMAND.replace("python2.7", "python3"),
@@ -1025,7 +859,6 @@ exit "$test_status"
     "numpy__numpy-12814": "ulimit -c 0 && " + NUMPY_RUNTESTS_SLOW_COMMAND.replace("-- -vv", "-- --forked -vv"),
 }
 DIRECT_TEST_BUILDS["pygame__pygame-242"] = DIRECT_TEST_BUILDS["pygame__pygame-180"]
-DIRECT_TEST_BUILDS["pygame__pygame-243"] = DIRECT_TEST_BUILDS["pygame__pygame-180"]
 DIRECT_TEST_BUILDS["pygame__pygame-93"] = DIRECT_TEST_BUILDS["pygame__pygame-180"]
 DIRECT_TEST_FIXTURES = {}
 
@@ -1167,13 +1000,6 @@ TEST_COMMANDS = {
         'test/freetype_test.py::FreeTypeFontTest::test_issue_242'
 }
 """,
-    "pygame__pygame-243": r"""    bash -c 'xvfb-run -a "$@"; rc=$?; exit "$rc"' -- python /benchmark/legacy_unittest091.py \
-        'test/freetype_test.py::FreeTypeFontTest::test_freetype_Font_get_rect' \
-        'test/freetype_test.py::FreeTypeFontTest::test_freetype_Font_render_mono' \
-        'test/freetype_test.py::FreeTypeFontTest::test_issue_242' \
-        'test/freetype_test.py::FreeTypeFontTest::test_issue_243'
-}
-""",
     "pygame__pygame-93": r"""    python /benchmark/legacy_unittest094.py \
         'test/surface_test.py::SurfaceTypeTest::test_copy' \
         'test/surface_test.py::SurfaceTypeTest::test_get_bytesize' \
@@ -1229,47 +1055,11 @@ TEST_COMMANDS = {
         'Tests/test_image_filter.py::test_invalid_box_blur_filter'
 }
 """,
-    "python-pillow__pillow-5633": r"""    python /benchmark/pytest_no_dump.py -c /dev/null --rootdir=/testbed -p no:cacheprovider -vv --color=no \
-        'Tests/test_image.py::TestImage::test_fp_name' \
-        'Tests/test_image.py::TestImage::test_tempfile' \
-        'Tests/test_image.py::TestImage::test_pathlib'
-}
-""",
-    "python-pillow__pillow-5613": r"""    python /benchmark/pytest_no_dump.py -c /dev/null --rootdir=/testbed -p no:cacheprovider -vv --color=no \
-        'Tests/test_file_psd.py::test_sanity' \
-        'Tests/test_file_psd.py::test_eoferror' \
-        'Tests/test_file_psd.py::test_n_frames'
-}
-""",
-    "python-pillow__pillow-5408": r"""    python /benchmark/pytest_no_dump.py -c /dev/null --rootdir=/testbed -p no:cacheprovider -vv --color=no \
-        'Tests/test_file_jpeg.py::TestFileJpeg::test_sanity' \
-        'Tests/test_file_jpeg.py::TestFileJpeg::test_cmyk' \
-        'Tests/test_file_jpeg.py::TestFileJpeg::test_adobe_transform'
-}
-""",
-    "python-pillow__pillow-5274": r"""    python /benchmark/pytest_case060_isolated.py -c /dev/null --rootdir=/testbed -p no:cacheprovider -vv --color=no \
-        'Tests/test_image.py::TestImage::test_linear_gradient_wrong_mode' \
-        'Tests/test_image.py::TestImage::test_radial_gradient_wrong_mode' \
-        'Tests/test_image.py::TestImage::test_linear_gradient' \
-        'Tests/test_image.py::TestImage::test_radial_gradient'
-}
-""",
     "python-pillow__pillow-2634": r"""    python /benchmark/unittest_case066_isolated.py \
         'Tests/test_imagefont.py::TestImageFont::test_default_font' \
         'Tests/test_file_png.py::TestFilePng::test_sanity' \
         'Tests/test_font_leaks.py::TestTTypeFontLeak::test_leak' \
         'Tests/test_font_leaks.py::TestDefaultFontLeak::test_leak'
-}
-""",
-    "python-pillow__pillow-574": r"""    python /benchmark/tester_case068_isolated.py \
-        'Tests/test_image_convert.py::test_default' \
-        'Tests/test_image_convert.py::test_8bit' \
-        'Tests/test_image_quantize.py::test_octree_quantize' \
-        'Tests/test_image_convert.py::test_rgba_p' \
-        'Tests/test_image_convert.py::test_trns_p' \
-        'Tests/test_image_convert.py::test_trns_l' \
-        'Tests/test_image_convert.py::test_trns_RGB' \
-        'Tests/test_image_quantize.py::test_rgba_quantize'
 }
 """,
     "scipy__scipy-13095": r"""    python -m pytest -vv -W ignore::DeprecationWarning \
@@ -1311,20 +1101,6 @@ TEST_COMMANDS = {
         'scipy/signal/tests/test_signaltools.py::TestMedFilt::test_basic' \
         'scipy/signal/tests/test_signaltools.py::TestMedFilt::test_none' \
         'scipy/signal/tests/test_signaltools.py::TestMedFilt::test_invalid_dtypes[float16]'
-}
-""",
-    "spglib__spglib-195": r"""    python /benchmark/native_gtest_runner.py --binary /testbed/build/test_magnetic_symmetry \
-        'test/test_magnetic_symmetry.cpp::test_magnetic_symmetry.test_spg_get_magnetic_symmetry_from_database' \
-        'test/test_magnetic_symmetry.cpp::test_magnetic_symmetry.test_spg_get_magnetic_spacegroup_type' \
-        'test/test_magnetic_symmetry.cpp::test_magnetic_symmetry.test_spg_get_magnetic_dataset_type4' \
-        'test/test_magnetic_symmetry.cpp::test_magnetic_symmetry.test_spg_get_symmetry_with_tensors_rough_mag_symprec'
-}
-""",
-    "spglib__spglib-187": r"""    python /benchmark/native_gtest_runner.py --binary /testbed/build/test_magnetic_symmetry \
-        'test/test_magnetic_symmetry.cpp::test_magnetic_symmetry.test_spg_get_magnetic_symmetry_from_database' \
-        'test/test_magnetic_symmetry.cpp::test_magnetic_symmetry.test_spg_get_magnetic_spacegroup_type' \
-        'test/test_magnetic_symmetry.cpp::test_magnetic_symmetry.test_spg_get_magnetic_dataset_type4' \
-        'test/test_magnetic_symmetry.cpp::test_magnetic_symmetry.test_spg_get_symmetry_with_tensors_rough_symprec'
 }
 """,
     "tskit-dev__tskit-637": r"""    python /benchmark/pytest_no_dump.py -c /dev/null --rootdir=/testbed -p no:cacheprovider -vv \
@@ -1401,10 +1177,6 @@ INSTANCE_FIXTURES = {
         "common/pygame__pygame-180/format_test_log.py",
         "pygame__pygame/legacy_unittest090.py",
     ),
-    "pygame__pygame-243": (
-        "common/pygame__pygame-180/format_test_log.py",
-        "pygame__pygame/legacy_unittest091.py",
-    ),
     "pygame__pygame-93": (
         "common/pygame__pygame-180/format_test_log.py",
         "pygame__pygame/legacy_unittest094.py",
@@ -1417,30 +1189,9 @@ INSTANCE_FIXTURES = {
         "python-pillow__pillow/053/format_test_log.py",
         "common/pytest_no_dump.py",
     ),
-    "python-pillow__pillow-5633": (
-        "python-pillow__pillow/053/format_test_log.py",
-        "common/pytest_no_dump.py",
-    ),
-    "python-pillow__pillow-5613": (
-        "python-pillow__pillow/053/format_test_log.py",
-        "common/pytest_no_dump.py",
-    ),
-    "python-pillow__pillow-5408": (
-        "python-pillow__pillow/053/format_test_log.py",
-        "common/pytest_no_dump.py",
-    ),
-    "python-pillow__pillow-5274": (
-        "python-pillow__pillow/060/format_test_log.py",
-        "python-pillow__pillow/pytest_case060_isolated.py",
-        "common/pytest_no_dump.py",
-    ),
     "python-pillow__pillow-2634": (
         "python-pillow__pillow/053/format_test_log.py",
         "python-pillow__pillow/unittest_case066_isolated.py",
-    ),
-    "python-pillow__pillow-574": (
-        "python-pillow__pillow/053/format_test_log.py",
-        "python-pillow__pillow/tester_case068_isolated.py",
     ),
     "scipy__scipy-13095": ("common/normalize_results.py",),
     "scipy__scipy-8822": ("scipy__scipy/format_test_log.py",),

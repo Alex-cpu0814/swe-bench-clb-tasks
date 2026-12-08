@@ -94,8 +94,6 @@ You can also supply your own `predictions.jsonl`. Each row contains `instance_id
 
 ## Maintain and export the dataset
 
-For the build order and validation steps for a new or rebuilt task image, see the [CLB task image build workflow (Chinese)](docs/image-build-workflow.md).
-
 Regenerate the task files after changing build or test configuration. Omit `--instance_ids` to regenerate all tasks. Use `--check` to verify that the checked-in files match the current configuration.
 
 ~~~bash

@@ -97,33 +97,6 @@ JEP_SYSTEM_PACKAGES = (
 
 
 IMAGE_RECIPES = {
-    "uclouvain__openjpeg-579": {
-        "base_image": "mcr.microsoft.com/devcontainers/base:bookworm@sha256:3aacff4130e6cf04709f9cab1d7a6d3e1cc4bff6202bc61611831a18d3755673",
-        "system_packages": (
-            "cmake", "curl", "default-jdk-headless", "g++-multilib", "gcc-multilib",
-            "make", "python3", "python-is-python3",
-        ),
-        "apt_setup": r'''RUN printf '%s\n' \
-    'Acquire::Retries "5";' \
-    'APT::Install-Recommends "false";' \
-    > /etc/apt/apt.conf.d/99-clb-downloads \
-    && sed -i 's|http://deb.debian.org/|https://deb.debian.org/|g' /etc/apt/sources.list.d/debian.sources''',
-        "apt_install_attempts": 4,
-        "environment_setup": "ENV LANG=C.UTF-8 LC_ALL=C.UTF-8",
-        "project_setup": r'''mkdir -p /opt/openjpeg-data/input/nonregression
-touch /opt/openjpeg-data/README-OPJ-Data
-curl --fail --location --retry 3 \
-    https://raw.githubusercontent.com/uclouvain/openjpeg-data/68b30b7f390b852106fb5ee2cf1dbc8628a2feaf/input/nonregression/issue571.tif \
-    --output /opt/openjpeg-data/input/nonregression/issue571.tif
-echo '1c9dcd1801aac971759da985661bf074beb4c3a19c6ac4dbd8a0775f7f018e44  /opt/openjpeg-data/input/nonregression/issue571.tif' | sha256sum -c -
-
-cmake -S /testbed -B /opt/openjpeg-build \
-    -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS=-m32 \
-    -DCMAKE_EXE_LINKER_FLAGS=-m32 -DCMAKE_SHARED_LINKER_FLAGS=-m32 \
-    -DBUILD_SHARED_LIBS=OFF -DBUILD_CODEC=ON -DBUILD_THIRDPARTY=ON \
-    -DBUILD_TESTING=ON -DOPJ_DATA_ROOT=/opt/openjpeg-data
-cmake --build /opt/openjpeg-build --parallel "$(nproc)"''',
-    },
     "ninia__jep-9": {
         "base_image": "docker.io/library/eclipse-temurin:8-jdk-jammy@sha256:d57e5d0e3e5dd4cabb74feccfdb36249a58c76a3354a33ee8737813df93b7e0d",
         "apt_setup": JEP_APT_SETUP,
@@ -267,35 +240,6 @@ rm -rf /root/.m2/repository/com/kohlschutter/junixsocket
 git clean -fdx
 mkdir -p /benchmark /inputs /results""",
     },
-    "kohlschutter__junixsocket-97": {
-        "base_image": "docker.io/library/maven:3.9.9-eclipse-temurin-17-focal@sha256:45ddc84a2e7f75ab7faf290085a0292dd8adc5e7674a89231f6a879b60f4358d",
-        "system_packages": ("build-essential", "clang", "python3", "python-is-python3"),
-        "environment_setup": "ENV LANG=C.UTF-8 LC_ALL=C.UTF-8\n\nARG FIX_COMMIT=2f8f096b84fba1ae26058d41cc03df47719379df",
-        "before_remote_remove": FOCAL_GIT_CLEANUP,
-        "project_setup": r"""warm_maven_dependencies() {
-    mvn -B -Prelease-native \
-        -pl junixsocket-native-common,junixsocket-native-custom -am clean install \
-        -Dmaven.test.skip=true \
-        -Djunixsocket.custom.arch=amd64-Linux-clang-jni \
-        -Djunixsocket.custom.shaded=default
-    mvn -B -f junixsocket-common/pom.xml package -Dmaven.test.skip=true
-}
-
-(
-    git init /tmp/dependency-warmup
-    cd /tmp/dependency-warmup
-    git remote add origin "$REPO_URL"
-    git fetch --depth 1 origin "$FIX_COMMIT"
-    git checkout --detach FETCH_HEAD
-    warm_maven_dependencies
-)
-rm -rf /tmp/dependency-warmup /root/.m2/repository/com/kohlschutter/junixsocket
-
-warm_maven_dependencies
-rm -rf /root/.m2/repository/com/kohlschutter/junixsocket
-git clean -fdx
-mkdir -p /benchmark /inputs /results""",
-    },
     "kohlschutter__junixsocket-case160-90": junixsocket_timeout_recipe("testSocketTimeoutException"),
     "kohlschutter__junixsocket-case161-90": junixsocket_timeout_recipe("issue14Pass"),
     "kohlschutter__junixsocket-81": {
@@ -370,21 +314,6 @@ EOF_b1406053c7c0''',
         '-Dtest=org.newsclub.net.unix.domain.SocketAddressTest#testPort'
 )
 rm -rf /tmp/dependency-warmup /root/.m2/repository/com/kohlschutter/junixsocket''',
-    },
-    "kohlschutter__junixsocket-135": {
-        "base_image": "docker.io/library/maven:3.9.9-eclipse-temurin-17-focal@sha256:45ddc84a2e7f75ab7faf290085a0292dd8adc5e7674a89231f6a879b60f4358d",
-        "system_packages": ("build-essential", "clang", "python3", "python-is-python3"),
-        "environment_setup": "ENV LANG=C.UTF-8 LC_ALL=C.UTF-8",
-        "before_remote_remove": FOCAL_GIT_CLEANUP,
-        "project_setup": r'''mvn -B -Prelease-native \
-    -pl junixsocket-native-custom,junixsocket-jetty -am clean install \
-    -DskipTests \
-    -Djunixsocket.custom.arch=amd64-Linux-clang-jni \
-    -Djunixsocket.custom.shaded=default
-mvn -B -f junixsocket-jetty/pom.xml test '-Dtest=UnixDomainTest#testHTTPOverUnixDomain'
-rm -rf /root/.m2/repository/com/kohlschutter/junixsocket
-git clean -fdx
-mkdir -p /benchmark /inputs /results''',
     },
     "lwjgl__lwjgl3-418": {
         "base_image": "mirror.gcr.io/library/eclipse-temurin:8-jdk-jammy@sha256:d57e5d0e3e5dd4cabb74feccfdb36249a58c76a3354a33ee8737813df93b7e0d",
@@ -637,67 +566,12 @@ git checkout -- modules/lwjgl/core/src/generated config/build-definitions.xml"""
         "runtime_settings": r'''LABEL benchmark.instance_id="${INSTANCE_ID}" benchmark.base_commit="${BASE_COMMIT}" \
       org.opencontainers.image.source="https://github.com/LWJGL/lwjgl3"''',
     },
-    "mdsplus__mdsplus-1423": {
-        "base_image": "docker.io/library/ubuntu:20.04@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214",
-        "branch": "alpha_release-7-54-3",
-        "apt_install_attempts": 4,
-        "apt_setup": MDSPLUS_APT_SETUP,
-        "system_packages": (
-            "autoconf", "automake", "bison", "build-essential", "flex", "gfortran", "liblzma-dev",
-            "libreadline-dev", "libtool", "libxml2-dev", "openjdk-11-jdk-headless", "pkg-config",
-            "python3", "python-is-python3",
-        ),
-        "environment_setup": "ENV LANG=C.UTF-8 LC_ALL=C.UTF-8",
-        "project_setup": r'''mkdir -p /build /benchmark /inputs /results
-(
-    cd /build
-    NOF77=yes /testbed/configure --prefix=/usr/local/mdsplus --disable-java --without-x
-    make
-    make install
-)
-make -C /build/tditest/testing check TESTS=test-tdishr.tdi
-git clean -fdx''',
-    },
-    "mdsplus__mdsplus-2379": {
-        "base_image": "docker.io/library/ubuntu:20.04@sha256:8feb4d8ca5354def3d8fce243717141ce31e2c428701f6682bd2fafe15388214",
-        "branch": "alpha_release-7-134-6",
-        "apt_install_attempts": 4,
-        "apt_setup": MDSPLUS_APT_SETUP,
-        "system_packages": (
-            "autoconf", "automake", "bison", "build-essential", "flex", "gfortran", "gperf",
-            "liblzma-dev", "libmotif-dev", "libreadline-dev", "libtool", "libxml2-dev", "libx11-dev",
-            "libxext-dev", "libxinerama-dev", "libxmu-dev", "libxpm-dev", "libxt-dev",
-            "openjdk-11-jdk-headless", "pkg-config", "python3", "python-is-python3",
-        ),
-        "environment_setup": "ENV LANG=C.UTF-8 LC_ALL=C.UTF-8",
-        "project_setup": r'''mkdir -p /build /inputs /results
-./bootstrap
-(
-    cd /build
-    NOF77=yes /testbed/configure --prefix=/usr/local/mdsplus --disable-java
-    make
-    make install
-)
-
-# The upstream TreeShr expected output assumes an owner UID of 64.
-groupadd --gid 64 benchmark
-useradd --uid 64 --gid 64 --create-home --shell /bin/bash benchmark
-git config --system --add safe.directory /testbed
-chown -R benchmark:benchmark /testbed /build /usr/local/mdsplus /inputs /results
-runuser -u benchmark -- env HOME=/home/benchmark \
-    PATH="/build/bin:/usr/local/mdsplus/bin:$PATH" LD_LIBRARY_PATH=/build/lib \
-    make -C /build/tditest/testing check TESTS='test-tdishr.tdi test-treeshr.tdi'
-runuser -u benchmark -- git reset --hard "$BASE_COMMIT"
-runuser -u benchmark -- git clean -fdx''',
-    },
 }
 MULTILINGUAL_STYLE_TESTS = {
     "ninia__jep-79",
     "kohlschutter__junixsocket-116",
-    "kohlschutter__junixsocket-135",
     "kohlschutter__junixsocket-140",
     "kohlschutter__junixsocket-81",
-    "kohlschutter__junixsocket-97",
     "kohlschutter__junixsocket-case160-90",
     "kohlschutter__junixsocket-case161-90",
     "lwjgl__lwjgl3-115",
@@ -706,14 +580,11 @@ MULTILINGUAL_STYLE_TESTS = {
     "lwjgl__lwjgl3-496",
     "lwjgl__lwjgl3-673",
     "lwjgl__lwjgl3-87",
-    "mdsplus__mdsplus-1423",
-    "mdsplus__mdsplus-2379",
     "ninia__jep-17",
     "ninia__jep-22",
     "ninia__jep-40",
     "ninia__jep-77",
     "ninia__jep-9",
-    "uclouvain__openjpeg-579",
 }
 GUARDED_MULTILINGUAL_SETUP = MULTILINGUAL_STYLE_TESTS - {"kohlschutter__junixsocket-116"}
 PILOT_NORMALIZERS = {
@@ -742,10 +613,7 @@ DIRECT_TEST_BUILDS = {
         -d bin/classes/test \
         modules/lwjgl/core/src/test/java/org/lwjgl/system/MemoryUtilTest.java)""",
     "ninia__jep-79": (files(__package__) / "fixtures/ninia__jep/093/prepare-tests.sh").read_text(encoding="utf-8").rstrip(),
-    "uclouvain__openjpeg-579": 'cmake --build /opt/openjpeg-build --parallel "$(nproc)"',
     "kohlschutter__junixsocket-81": f"mvn -B -o -ntp -Dstyle.color=never {JUNIXSOCKET_81_BUILD_OPTIONS}",
-    "mdsplus__mdsplus-1423": "make -C /build && make -C /build install",
-    "mdsplus__mdsplus-2379": "./bootstrap && make -C /build",
     "ninia__jep-17": (
         "python setup.py install &&\n"
         "sed -i \"s/unittest.main(module='tests')/unittest.main(module='tests', verbosity=2)/\" runtests.py"
@@ -764,19 +632,6 @@ DIRECT_TEST_BUILDS = {
         -DskipTests \
         -Djunixsocket.custom.arch=amd64-Linux-clang-jni \
         -Djunixsocket.custom.shaded=default""",
-    "kohlschutter__junixsocket-135": r"""mvn -B -o -Prelease-native \
-        -pl junixsocket-native-custom,junixsocket-jetty -am clean install \
-        -DskipTests \
-        -Djunixsocket.custom.arch=amd64-Linux-clang-jni \
-        -Djunixsocket.custom.shaded=default""",
-    "kohlschutter__junixsocket-97": r"""(
-    mvn -B -o -Prelease-native \
-        -pl junixsocket-native-common,junixsocket-native-custom -am clean install \
-        -Dmaven.test.skip=true \
-        -Djunixsocket.custom.arch=amd64-Linux-clang-jni \
-        -Djunixsocket.custom.shaded=default \
-        && mvn -B -o -f junixsocket-common/pom.xml package -Dmaven.test.skip=true
-)""",
     "kohlschutter__junixsocket-case160-90": r"""mvn -B -o -Prelease-native \
         -pl junixsocket-native-common,junixsocket-native-custom -am clean install \
         -Dmaven.test.skip=true \
@@ -807,9 +662,6 @@ DIRECT_TEST_COMMANDS = {
     ant -noinput -propertyfile /opt/clb/lwjgl-llvm.properties all || exit 2
     bash /opt/clb/format-testng-results.sh bin/test/testng-results.xml /opt/clb/lwjgl-config/tests.xml
 """,
-    "uclouvain__openjpeg-579": r"""ctest --test-dir /opt/openjpeg-build --output-on-failure \
-    -R '^NR-ENC-issue571[.]tif-[0-9]+-(encode|lossless-decode|lossless-compare)$' 2>&1 \
-    | sed -E 's@^[[:space:]]*[0-9]+/[0-9]+ Test +#[0-9]+: ([^ ]+) +[.* ]+(Passed|Failed) .*@\U\2\E \1@'""",
     "lwjgl__lwjgl3-673": r"""
     rm -f -- bin/test/testng-results.xml || exit 2
     ant_status=0
@@ -818,8 +670,6 @@ DIRECT_TEST_COMMANDS = {
     exit "$ant_status"
 """,
     "kohlschutter__junixsocket-81": "\n@MAVEN_TEST_COMMANDS@\n",
-    "mdsplus__mdsplus-1423": "make -C /build/tditest/testing check TESTS=test-tdishr.tdi && make -C /build/tditest/testing check TESTS=test-treeshr.tdi",
-    "mdsplus__mdsplus-2379": "make -C /build/tditest/testing check TESTS='test-tdishr.tdi test-treeshr.tdi'",
     "ninia__jep-17": "python setup.py test 2>&1",
     "ninia__jep-22": "python setup.py test 2>&1",
     "ninia__jep-40": "python setup.py test 2>&1",
@@ -842,32 +692,6 @@ mvn -B -o -Dstyle.color=never -Puse-snapshots -pl junixsocket-common -am test \
     -Dtest=org.newsclub.net.unix.domain.AbstractNamespaceTest#testBind && \
 mvn -B -o -Dstyle.color=never -Puse-snapshots -pl junixsocket-common -am test \
     -Dtest=org.newsclub.net.unix.domain.AbstractNamespaceTest#testBindTrailingZeroes''',
-    "kohlschutter__junixsocket-135": r'''mvn -B -o -Dstyle.color=never -f junixsocket-jetty/pom.xml test \
-    -Dtest=org.eclipse.jetty.unixdomain.server.UnixDomainTest#testHTTPOverUnixDomain && \
-mvn -B -o -Dstyle.color=never -f junixsocket-jetty/pom.xml test -Dsurefire.timeout=30 \
-    -Dtest=org.eclipse.jetty.unixdomain.server.UnixDomainTest#testLargeBody''',
-    "kohlschutter__junixsocket-97": r"""
-    common_jar="$(find junixsocket-common/target -maxdepth 1 -type f \
-        -name 'junixsocket-common-*.jar' ! -name '*-sources.jar' \
-        ! -name '*-javadoc.jar' ! -name '*-tests.jar' -print -quit)"
-    native_common_jar="$(find junixsocket-native-common/target -maxdepth 1 -type f \
-        -name 'junixsocket-native-common-*.jar' ! -name '*-sources.jar' \
-        ! -name '*-javadoc.jar' -print -quit)"
-    native_custom_jar="$(find junixsocket-native-custom/target -maxdepth 1 -type f \
-        -name '*default.jar' -print -quit)"
-    [[ -n "$common_jar" && -n "$native_common_jar" && -n "$native_custom_jar" ]] || exit 2
-    class_path="$common_jar:$native_common_jar:$native_custom_jar"
-
-    mkdir -p benchmark-tests/target/classes || exit 2
-    javac -cp "$class_path" -d benchmark-tests/target/classes \
-        benchmark-tests/src/test/java/org/newsclub/net/unix/{FileDescriptorCastRegressionTest,StdinSocketApp}.java \
-        || exit 2
-    java -cp "$class_path:benchmark-tests/target/classes" \
-        org.newsclub.net.unix.FileDescriptorCastRegressionTest 2>&1 \
-        | sed -E \
-            -e 's/^([^ ]+) \(([^)]+)\) \.\.\. ok$/PASSED \2.\1/' \
-            -e 's/^([^ ]+) \(([^)]+)\) \.\.\. ERROR$/ERROR \2.\1/'
-""",
     "kohlschutter__junixsocket-case160-90": r"""mvn -B -o -Dstyle.color=never -f junixsocket-common/pom.xml test \
     -Dtest=org.newsclub.net.unix.SoTimeoutTest#testSocketTimeoutExceptionRead && \
 mvn -B -o -Dstyle.color=never -f junixsocket-common/pom.xml test \
@@ -1076,14 +900,6 @@ TEST_COMMANDS = {
         echo 'testUTF8 (org.lwjgl.system.MemoryUtilTest) ... FAIL'
     fi
     return "${status}"
-}
-""",
-    "mdsplus__mdsplus-1423": r"""    local control_status=0
-    local target_status=0
-
-    run_one_tdi_test test-tdishr || control_status=$?
-    run_one_tdi_test test-treeshr || target_status=$?
-    [[ "${control_status}" -eq 0 && "${target_status}" -eq 0 ]]
 }
 """,
     "ninia__jep-40": r"""    java -classpath "${CASE_CLASSPATH}" \

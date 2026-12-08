@@ -1,73 +1,67 @@
-previous_instance_id	instance_id	repo	cohort
-clb-pyc-159	astrofrog__fast-histogram-clb-159	astrofrog/fast-histogram	python50
-clb-pyc-160	astrofrog__fast-histogram-clb-160	astrofrog/fast-histogram	python50
-clb-pyc-176	bcdev__jpy-clb-176	bcdev/jpy	python50
-clb-pyc-177	bcdev__jpy-clb-177	bcdev/jpy	python50
-clb-pyc-049	cheetahtemplate3__cheetah3-clb-049	CheetahTemplate3/cheetah3	python50
-clb-pyc-156	ghaering__pysqlite-clb-156	ghaering/pysqlite	python50
-clb-pyc-007	numpy__numpy-clb-007	numpy/numpy	python50
-clb-pyc-010	numpy__numpy-clb-010	numpy/numpy	python50
-clb-pyc-011	numpy__numpy-clb-011	numpy/numpy	python50
-clb-pyc-013	numpy__numpy-clb-013	numpy/numpy	python50
-clb-pyc-014	numpy__numpy-clb-014	numpy/numpy	python50
-clb-pyc-015	numpy__numpy-clb-015	numpy/numpy	python50
-clb-pyc-022	numpy__numpy-clb-022	numpy/numpy	python50
-clb-pyc-023	numpy__numpy-clb-023	numpy/numpy	python50
-clb-pyc-027	numpy__numpy-clb-027	numpy/numpy	python50
-clb-pyc-031	numpy__numpy-clb-031	numpy/numpy	python50
-clb-pyc-075	pygame__pygame-clb-075	pygame/pygame	python50
-clb-pyc-077	pygame__pygame-clb-077	pygame/pygame	python50
-clb-pyc-081	pygame__pygame-clb-081	pygame/pygame	python50
-clb-pyc-082	pygame__pygame-clb-082	pygame/pygame	python50
-clb-pyc-086	pygame__pygame-clb-086	pygame/pygame	python50
-clb-pyc-088	pygame__pygame-clb-088	pygame/pygame	python50
-clb-pyc-090	pygame__pygame-clb-090	pygame/pygame	python50
-clb-pyc-091	pygame__pygame-clb-091	pygame/pygame	python50
-clb-pyc-094	pygame__pygame-clb-094	pygame/pygame	python50
-clb-pyc-137	pygobject__pycairo-clb-137	pygobject/pycairo	python50
-clb-pyc-138	pygobject__pycairo-clb-138	pygobject/pycairo	python50
-clb-pyc-139	pygobject__pycairo-clb-139	pygobject/pycairo	python50
-clb-pyc-141	pygobject__pycairo-clb-141	pygobject/pycairo	python50
-clb-pyc-142	pygobject__pycairo-clb-142	pygobject/pycairo	python50
-clb-pyc-053	python-pillow__pillow-clb-053	python-pillow/Pillow	python50
-clb-pyc-054	python-pillow__pillow-clb-054	python-pillow/Pillow	python50
-clb-pyc-056	python-pillow__pillow-clb-056	python-pillow/Pillow	python50
-clb-pyc-057	python-pillow__pillow-clb-057	python-pillow/Pillow	python50
-clb-pyc-058	python-pillow__pillow-clb-058	python-pillow/Pillow	python50
-clb-pyc-060	python-pillow__pillow-clb-060	python-pillow/Pillow	python50
-clb-pyc-066	python-pillow__pillow-clb-066	python-pillow/Pillow	python50
-clb-pyc-068	python-pillow__pillow-clb-068	python-pillow/Pillow	python50
-clb-pyc-002	scipy__scipy-clb-002	scipy/scipy	python50
-clb-pyc-034	scipy__scipy-clb-034	scipy/scipy	python50
-clb-pyc-037	scipy__scipy-clb-037	scipy/scipy	python50
-clb-pyc-041	scipy__scipy-clb-041	scipy/scipy	python50
-clb-pyc-042	scipy__scipy-clb-042	scipy/scipy	python50
-clb-pyc-044	scipy__scipy-clb-044	scipy/scipy	python50
-clb-pyc-048	scipy__scipy-clb-048	scipy/scipy	python50
-clb-pyc-174	spglib__spglib-clb-174	spglib/spglib	python50
-clb-pyc-175	spglib__spglib-clb-175	spglib/spglib	python50
-clb-pyc-046	tskit-dev__tskit-clb-046	tskit-dev/tskit	python50
-clb-pyc-070	ultrajson__ultrajson-clb-070	ultrajson/ultrajson	python50
-clb-pyc-071	ultrajson__ultrajson-clb-071	ultrajson/ultrajson	python50
-clb-javac-163	kohlschutter__junixsocket-clb-163	kohlschutter/junixsocket	java_author11
-clb-javac-170	kohlschutter__junixsocket-clb-170	kohlschutter/junixsocket	java_author11
-clb-javac-056	lwjgl__lwjgl3-clb-056	LWJGL/lwjgl3	java_author11
-clb-javac-062	lwjgl__lwjgl3-clb-062	LWJGL/lwjgl3	java_author11
-clb-javac-068	lwjgl__lwjgl3-clb-068	LWJGL/lwjgl3	java_author11
-clb-javac-074	lwjgl__lwjgl3-clb-074	LWJGL/lwjgl3	java_author11
-clb-javac-075	lwjgl__lwjgl3-clb-075	LWJGL/lwjgl3	java_author11
-clb-javac-093	ninia__jep-clb-093	ninia/jep	java_author11
-clb-javac-094	ninia__jep-clb-094	ninia/jep	java_author11
-clb-javac-097	ninia__jep-clb-097	ninia/jep	java_author11
-clb-javac-099	ninia__jep-clb-099	ninia/jep	java_author11
-clb-javac-150	kohlschutter__junixsocket-clb-150	kohlschutter/junixsocket	java_upstream11
-clb-javac-152	kohlschutter__junixsocket-clb-152	kohlschutter/junixsocket	java_upstream11
-clb-javac-160	kohlschutter__junixsocket-clb-160	kohlschutter/junixsocket	java_upstream11
-clb-javac-161	kohlschutter__junixsocket-clb-161	kohlschutter/junixsocket	java_upstream11
-clb-javac-175	kohlschutter__junixsocket-clb-175	kohlschutter/junixsocket	java_upstream11
-clb-javac-069	lwjgl__lwjgl3-clb-069	LWJGL/lwjgl3	java_upstream11
-clb-javac-194	mdsplus__mdsplus-clb-194	MDSplus/mdsplus	java_upstream11
-clb-javac-200	mdsplus__mdsplus-clb-200	MDSplus/mdsplus	java_upstream11
-clb-javac-092	ninia__jep-clb-092	ninia/jep	java_upstream11
-clb-javac-100	ninia__jep-clb-100	ninia/jep	java_upstream11
-clb-javac-112	uclouvain__openjpeg-clb-112	uclouvain/openjpeg	java_upstream11
+previous_instance_id	instance_id	repo	cohort	v1_instance_id	upstream_kind	upstream_number	upstream_url	v1_image_digest	v2_image
+clb-pyc-159	astrofrog__fast-histogram-52	astrofrog/fast-histogram	python50	astrofrog__fast-histogram-clb-159	pr	52	https://github.com/astrofrog/fast-histogram/pull/52	yutu0814/sweb.eval.x86_64.astrofrog_1776_fast-histogram-clb-159@sha256:6fbd36c532784c0171e4fedf668e9bf95a1d2b942a4fd1ffeefea48887c0c0ac	yutu0814/sweb.eval.x86_64.astrofrog_1776_fast-histogram-52:latest
+clb-pyc-176	bcdev__jpy-52	bcdev/jpy	python50	bcdev__jpy-clb-176	issue	52	https://github.com/bcdev/jpy/issues/52	yutu0814/sweb.eval.x86_64.bcdev_1776_jpy-clb-176@sha256:95b67ff2d01223c8ae4f71b126ba562c78ebd4845b60c04d018a3f02f6e70c76	yutu0814/sweb.eval.x86_64.bcdev_1776_jpy-52:latest
+clb-pyc-177	bcdev__jpy-54	bcdev/jpy	python50	bcdev__jpy-clb-177	issue	54	https://github.com/bcdev/jpy/issues/54	yutu0814/sweb.eval.x86_64.bcdev_1776_jpy-clb-177@sha256:07fcc15bbe16c11425ca3cf8bf5b02e5b40ace448d3273bf58a77e3ae4c0261b	yutu0814/sweb.eval.x86_64.bcdev_1776_jpy-54:latest
+-	bcdev__jpy-64	bcdev/jpy	python50	-	issue	64	https://github.com/bcdev/jpy/issues/64	-	yutu0814/sweb.eval.x86_64.bcdev_1776_jpy-64:latest
+clb-pyc-049	cheetahtemplate3__cheetah3-26	CheetahTemplate3/cheetah3	python50	cheetahtemplate3__cheetah3-clb-049	issue	26	https://github.com/CheetahTemplate3/cheetah3/issues/26	yutu0814/sweb.eval.x86_64.cheetahtemplate3_1776_cheetah3-clb-049@sha256:61c541841763cde53bfa8f7988af1fe529a675a5612c6a39fc45d2bb56c5ff85	yutu0814/sweb.eval.x86_64.cheetahtemplate3_1776_cheetah3-26:latest
+clb-pyc-156	ghaering__pysqlite-33	ghaering/pysqlite	python50	ghaering__pysqlite-clb-156	issue	33	https://github.com/ghaering/pysqlite/issues/33	yutu0814/sweb.eval.x86_64.ghaering_1776_pysqlite-clb-156@sha256:8b2bcaa9d01fd6d7d8d9c7188699d3b88328d98eeffbf0fe755738bcb0bcf31e	yutu0814/sweb.eval.x86_64.ghaering_1776_pysqlite-33:latest
+clb-javac-150	kohlschutter__junixsocket-116	kohlschutter/junixsocket	java_upstream11	kohlschutter__junixsocket-clb-150	issue	116	https://github.com/kohlschutter/junixsocket/issues/116	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-clb-150@sha256:7c4817edef5ef14ff111efa9684173c9f14a5e4c13fc7472bb13ff9578f3abed	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-116:latest
+clb-javac-170	kohlschutter__junixsocket-140	kohlschutter/junixsocket	java_author11	kohlschutter__junixsocket-clb-170	issue	140	https://github.com/kohlschutter/junixsocket/issues/140	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-clb-170@sha256:5de28a9f42b32715873637ae3b602cbd93b1f2a34e2e258efda3decd69edfadb	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-140:latest
+clb-javac-163	kohlschutter__junixsocket-81	kohlschutter/junixsocket	java_author11	kohlschutter__junixsocket-clb-163	issue	81	https://github.com/kohlschutter/junixsocket/issues/81	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-clb-163@sha256:66991b49f6afdc71a0301b365bf2f819dcb4749dcd5f45220d0a7230cd94ecfa	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-81:latest
+clb-javac-160	kohlschutter__junixsocket-case160-90	kohlschutter/junixsocket	java_upstream11	kohlschutter__junixsocket-clb-160	issue	90	https://github.com/kohlschutter/junixsocket/issues/90	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-clb-160@sha256:7c45280d2fa56940c7719e99eed52edcf9f6254360bd47af271aa24c6a8ff7fb	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-case160-90:latest
+clb-javac-161	kohlschutter__junixsocket-case161-90	kohlschutter/junixsocket	java_upstream11	kohlschutter__junixsocket-clb-161	issue	90	https://github.com/kohlschutter/junixsocket/issues/90	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-clb-161@sha256:b48efa804ee90caa9b0c85d4974c94ae92bbe5738ce8c58961b5447fb4f18070	yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-case161-90:latest
+clb-javac-074	lwjgl__lwjgl3-115	LWJGL/lwjgl3	java_author11	lwjgl__lwjgl3-clb-074	issue	115	https://github.com/LWJGL/lwjgl3/issues/115	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-clb-074@sha256:b44598bbab33b72ad28c9e23a9b635689fbe9ba38391f551fa2fede76f82da8d	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-115:latest
+clb-javac-069	lwjgl__lwjgl3-409	LWJGL/lwjgl3	java_upstream11	lwjgl__lwjgl3-clb-069	issue	409	https://github.com/LWJGL/lwjgl3/issues/409	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-clb-069@sha256:4c3e81308492f51476d57f3b6d5ada60fd184926c43d2bf9610e3978f42a730e	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-409:latest
+clb-javac-068	lwjgl__lwjgl3-418	LWJGL/lwjgl3	java_author11	lwjgl__lwjgl3-clb-068	issue	418	https://github.com/LWJGL/lwjgl3/issues/418	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-clb-068@sha256:bc2a61ae55e65770bc4c86330ba20ecfc8e2afd2497f86fcd184ce80cd73c805	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-418:latest
+clb-javac-062	lwjgl__lwjgl3-496	LWJGL/lwjgl3	java_author11	lwjgl__lwjgl3-clb-062	issue	496	https://github.com/LWJGL/lwjgl3/issues/496	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-clb-062@sha256:90695470bc689abb88d9d3d143bd855105f9daaa5abb0917c4289032cfcea0c6	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-496:latest
+clb-javac-056	lwjgl__lwjgl3-673	LWJGL/lwjgl3	java_author11	lwjgl__lwjgl3-clb-056	issue	673	https://github.com/LWJGL/lwjgl3/issues/673	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-clb-056@sha256:a7ee299d9b4d862e8f46b6d64f2775ea0da62fc984dcafe2ee0743d105ff211b	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-673:latest
+clb-javac-075	lwjgl__lwjgl3-87	LWJGL/lwjgl3	java_author11	lwjgl__lwjgl3-clb-075	issue	87	https://github.com/LWJGL/lwjgl3/issues/87	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-clb-075@sha256:bab94a09875465ffbfb542746dfbc2c29205057939b1e1eb2a36fd0b86925984	yutu0814/sweb.eval.x86_64.lwjgl_1776_lwjgl3-87:latest
+-	mseifert04__iteration_utilities-157	MSeifert04/iteration_utilities	python50	-	pr	157	https://github.com/MSeifert04/iteration_utilities/pull/157	-	yutu0814/sweb.eval.x86_64.mseifert04_1776_iteration_utilities-157:latest
+-	mseifert04__iteration_utilities-176	MSeifert04/iteration_utilities	python50	-	pr	176	https://github.com/MSeifert04/iteration_utilities/pull/176	-	yutu0814/sweb.eval.x86_64.mseifert04_1776_iteration_utilities-176:latest
+-	mseifert04__iteration_utilities-192	MSeifert04/iteration_utilities	python50	-	pr	192	https://github.com/MSeifert04/iteration_utilities/pull/192	-	yutu0814/sweb.eval.x86_64.mseifert04_1776_iteration_utilities-192:latest
+-	mseifert04__iteration_utilities-198	MSeifert04/iteration_utilities	python50	-	pr	198	https://github.com/MSeifert04/iteration_utilities/pull/198	-	yutu0814/sweb.eval.x86_64.mseifert04_1776_iteration_utilities-198:latest
+-	mseifert04__iteration_utilities-200	MSeifert04/iteration_utilities	python50	-	pr	200	https://github.com/MSeifert04/iteration_utilities/pull/200	-	yutu0814/sweb.eval.x86_64.mseifert04_1776_iteration_utilities-200:latest
+clb-javac-099	ninia__jep-17	ninia/jep	java_author11	ninia__jep-clb-099	issue	17	https://github.com/ninia/jep/issues/17	yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-099@sha256:510cefa76cbef6fdb8e11b4f0f2533c109e92c96bffb6733b1c50ffdd1490d93	yutu0814/sweb.eval.x86_64.ninia_1776_jep-17:latest
+clb-javac-097	ninia__jep-22	ninia/jep	java_author11	ninia__jep-clb-097	issue	22	https://github.com/ninia/jep/issues/22	yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-097@sha256:c7c49ac969885f0a4d0e198b07d853bb3cc6f6c370bbeebca3fdcee72e50ee77	yutu0814/sweb.eval.x86_64.ninia_1776_jep-22:latest
+clb-javac-094	ninia__jep-40	ninia/jep	java_author11	ninia__jep-clb-094	issue	40	https://github.com/ninia/jep/issues/40	yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-094@sha256:1ba80ac6b994a6d17cf4b3b7e8133c0aba6330000873b9cebda6fc4b023c3676	yutu0814/sweb.eval.x86_64.ninia_1776_jep-40:latest
+clb-javac-092	ninia__jep-77	ninia/jep	java_upstream11	ninia__jep-clb-092	issue	77	https://github.com/ninia/jep/issues/77	yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-092@sha256:72952f1181932c9fe2232b8318bd23eca7c192a88b01749145909d9d795d9213	yutu0814/sweb.eval.x86_64.ninia_1776_jep-77:latest
+clb-javac-093	ninia__jep-79	ninia/jep	java_author11	ninia__jep-clb-093	issue	79	https://github.com/ninia/jep/issues/79	yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-093@sha256:4ac5cee19d541869db19dc060db7ea23928c001afff67ef8655bca0ba7607015	yutu0814/sweb.eval.x86_64.ninia_1776_jep-79:latest
+clb-javac-100	ninia__jep-9	ninia/jep	java_upstream11	ninia__jep-clb-100	pr	9	https://github.com/ninia/jep/pull/9	yutu0814/sweb.eval.x86_64.ninia_1776_jep-clb-100@sha256:4242937c5af25549c8e96b621a12ba12e7eeb418dbbd74ae32d774e7c3bead9d	yutu0814/sweb.eval.x86_64.ninia_1776_jep-9:latest
+clb-pyc-027	numpy__numpy-11684	numpy/numpy	python50	numpy__numpy-clb-027	pr	11684	https://github.com/numpy/numpy/pull/11684	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-027@sha256:a19fecf9a4ccdb0d29334c3b4027826a0f0cad5f5691ea5aaf253c61e93d81b6	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-11684:latest
+clb-pyc-022	numpy__numpy-12805	numpy/numpy	python50	numpy__numpy-clb-022	pr	12805	https://github.com/numpy/numpy/pull/12805	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-022@sha256:8dd061d139002083560936cc4e07df2e0082372e14f84874ec269e454d0b81eb	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-12805:latest
+clb-pyc-023	numpy__numpy-12814	numpy/numpy	python50	numpy__numpy-clb-023	pr	12814	https://github.com/numpy/numpy/pull/12814	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-023@sha256:4e06c8b6dadfbef3aa6d4675ecbbaf461df2def6ca85c1084f3702b9001134f1	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-12814:latest
+clb-pyc-015	numpy__numpy-14240	numpy/numpy	python50	numpy__numpy-clb-015	pr	14240	https://github.com/numpy/numpy/pull/14240	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-015@sha256:e5c51d395a823b4da66ba0a7620336cf0f7f0fb4bc1e3758453c37e1a9090c0f	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-14240:latest
+clb-pyc-014	numpy__numpy-14393	numpy/numpy	python50	numpy__numpy-clb-014	pr	14393	https://github.com/numpy/numpy/pull/14393	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-014@sha256:a074017c1ebfe6adf757e72e61f6d1adc10bca8cbfda0931b9fece832e952535	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-14393:latest
+clb-pyc-013	numpy__numpy-14585	numpy/numpy	python50	numpy__numpy-clb-013	pr	14585	https://github.com/numpy/numpy/pull/14585	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-013@sha256:26aed6981a311bac66e55dd963a2a0cc5d65417aaca7a98895c4c11704579dd8	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-14585:latest
+clb-pyc-011	numpy__numpy-15164	numpy/numpy	python50	numpy__numpy-clb-011	pr	15164	https://github.com/numpy/numpy/pull/15164	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-011@sha256:955d019eefe5b13cfd440cc7a56bdfe0357d62067a2599e8970050423645c7f5	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-15164:latest
+clb-pyc-031	numpy__numpy-1523	numpy/numpy	python50	numpy__numpy-clb-031	issue	1523	https://github.com/numpy/numpy/issues/1523	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-031@sha256:162216f05c2cd72c06640b5882377eddacd2c2b3cdef9581feba7345b545f853	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-1523:latest
+clb-pyc-010	numpy__numpy-16276	numpy/numpy	python50	numpy__numpy-clb-010	pr	16276	https://github.com/numpy/numpy/pull/16276	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-010@sha256:6672bbe9f039ee6ad04872c5d51c0d363b05d42abffdb0de5a3b7ceeb450fa21	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-16276:latest
+clb-pyc-007	numpy__numpy-16351	numpy/numpy	python50	numpy__numpy-clb-007	pr	16351	https://github.com/numpy/numpy/pull/16351	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-clb-007@sha256:095e7deb5313f084f8163bb0e0871b0335a7df154866cc68dc2f38da16531233	yutu0814/sweb.eval.x86_64.numpy_1776_numpy-16351:latest
+clb-pyc-088	pygame__pygame-180	pygame/pygame	python50	pygame__pygame-clb-088	issue	180	https://github.com/pygame/pygame/issues/180	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-clb-088@sha256:3540d4c6766bb4dc41779376e452e15a3b2aa6736b29f6f4fa1bb859ac04dc71	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-180:latest
+clb-pyc-075	pygame__pygame-2398	pygame/pygame	python50	pygame__pygame-clb-075	pr	2398	https://github.com/pygame/pygame/pull/2398	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-clb-075@sha256:7b465322ad5678d225697bb7e633a00a47d91702620bf5547e386c627d04d3fe	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-2398:latest
+clb-pyc-090	pygame__pygame-242	pygame/pygame	python50	pygame__pygame-clb-090	issue	242	https://github.com/pygame/pygame/issues/242	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-clb-090@sha256:0885aad791f682a1089d444fe3922271eaeeeae285708c62c2a46505c77b5d08	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-242:latest
+clb-pyc-077	pygame__pygame-2927	pygame/pygame	python50	pygame__pygame-clb-077	pr	2927	https://github.com/pygame/pygame/pull/2927	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-clb-077@sha256:7707b84c946a4597488097a8db50e6fa4732fd7612035c723cbd95d2e7a1103f	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-2927:latest
+clb-pyc-081	pygame__pygame-702	pygame/pygame	python50	pygame__pygame-clb-081	pr	702	https://github.com/pygame/pygame/pull/702	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-clb-081@sha256:05fb0b27f5330e9a842d9e3263020c214623933f2eb2cb590f2e95737f647457	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-702:latest
+clb-pyc-082	pygame__pygame-804	pygame/pygame	python50	pygame__pygame-clb-082	pr	804	https://github.com/pygame/pygame/pull/804	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-clb-082@sha256:dcf5deee19c7b652635dc85f52b205afeed4862a8318955cca32dc25cd0033d5	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-804:latest
+clb-pyc-094	pygame__pygame-93	pygame/pygame	python50	pygame__pygame-clb-094	issue	93	https://github.com/pygame/pygame/issues/93	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-clb-094@sha256:d651fd1c86f75e714cc1c83662102c66966e9f7d864f08da7c163626cc89fa7f	yutu0814/sweb.eval.x86_64.pygame_1776_pygame-93:latest
+-	pygobject__pycairo-11	pygobject/pycairo	python50	-	issue	11	https://github.com/pygobject/pycairo/issues/11	-	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-11:latest
+clb-pyc-142	pygobject__pycairo-42	pygobject/pycairo	python50	pygobject__pycairo-clb-142	pr	42	https://github.com/pygobject/pycairo/pull/42	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-clb-142@sha256:1831255b03ea80c31faf6e37a0e02b3eab8406bcfc9c4f7894f67a98777af5ac	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-42:latest
+clb-pyc-138	pygobject__pycairo-48	pygobject/pycairo	python50	pygobject__pycairo-clb-138	issue	48	https://github.com/pygobject/pycairo/issues/48	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-clb-138@sha256:e713b7660f879bea9533766d1f8266e864fc97e91e0fe3858aaff2e07ba0f478	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-48:latest
+clb-pyc-137	pygobject__pycairo-50	pygobject/pycairo	python50	pygobject__pycairo-clb-137	issue	50	https://github.com/pygobject/pycairo/issues/50	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-clb-137@sha256:e8b08c1b3ed4005b361437d1fe2e1170778340f1b4895632222667ab8395c995	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-50:latest
+clb-pyc-139	pygobject__pycairo-57	pygobject/pycairo	python50	pygobject__pycairo-clb-139	issue	57	https://github.com/pygobject/pycairo/issues/57	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-clb-139@sha256:84f9889a5d8c0a4ab29d411acf6c961cd05067ec3f3231b5d630f41ebe7955cd	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-57:latest
+clb-pyc-141	pygobject__pycairo-9	pygobject/pycairo	python50	pygobject__pycairo-clb-141	pr	9	https://github.com/pygobject/pycairo/pull/9	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-clb-141@sha256:7ba1ccca1284449576c4a300f034a9ca4d960e0bdd600a0cd5485eb0587c4a61	yutu0814/sweb.eval.x86_64.pygobject_1776_pycairo-9:latest
+clb-pyc-066	python-pillow__pillow-2634	python-pillow/Pillow	python50	python-pillow__pillow-clb-066	pr	2634	https://github.com/python-pillow/Pillow/pull/2634	yutu0814/sweb.eval.x86_64.python-pillow_1776_pillow-clb-066@sha256:7920e3b809a64939f0f576c3801ab0906722f6e94da7f28296e3b6a202189c21	yutu0814/sweb.eval.x86_64.python-pillow_1776_pillow-2634:latest
+clb-pyc-054	python-pillow__pillow-6874	python-pillow/Pillow	python50	python-pillow__pillow-clb-054	pr	6874	https://github.com/python-pillow/Pillow/pull/6874	yutu0814/sweb.eval.x86_64.python-pillow_1776_pillow-clb-054@sha256:50c3363f0d07df3f1033fb42c8eeeded36cdfb26b5d6cb4d8449d0fc57f890b6	yutu0814/sweb.eval.x86_64.python-pillow_1776_pillow-6874:latest
+clb-pyc-053	python-pillow__pillow-7257	python-pillow/Pillow	python50	python-pillow__pillow-clb-053	pr	7257	https://github.com/python-pillow/Pillow/pull/7257	yutu0814/sweb.eval.x86_64.python-pillow_1776_pillow-clb-053@sha256:ed17d1280f7f4d7772515f3ba66f8377b1ed75cde9867a868fd97415c86b1f1b	yutu0814/sweb.eval.x86_64.python-pillow_1776_pillow-7257:latest
+clb-pyc-041	scipy__scipy-12562	scipy/scipy	python50	scipy__scipy-clb-041	pr	12562	https://github.com/scipy/scipy/pull/12562	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-041@sha256:7569230e198bc615b00aa876ce2d38c95dccc51c6d3d57a18315bf954030d34f	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-12562:latest
+clb-pyc-037	scipy__scipy-1269	scipy/scipy	python50	scipy__scipy-clb-037	issue	1269	https://github.com/scipy/scipy/issues/1269	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-037@sha256:38f50501f942d7d6fc5a5e80b08741c6cf762820815f59cb9205ea3f9bc53a5c	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-1269:latest
+clb-pyc-042	scipy__scipy-12703	scipy/scipy	python50	scipy__scipy-clb-042	pr	12703	https://github.com/scipy/scipy/pull/12703	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-042@sha256:8b818160f243dac40b51a4ad7898039b6960e8dd5904881545ebdf574e9b73b2	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-12703:latest
+clb-pyc-002	scipy__scipy-13095	scipy/scipy	python50	scipy__scipy-clb-002	pr	13095	https://github.com/scipy/scipy/pull/13095	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-002@sha256:e3ed1ee056df1b5f199dc4d1dc88f17286f8e814ad0d3d301e789589dfbfb24c	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-13095:latest
+clb-pyc-048	scipy__scipy-14327	scipy/scipy	python50	scipy__scipy-clb-048	pr	14327	https://github.com/scipy/scipy/pull/14327	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-048@sha256:97f6daf7dd9b7191aed4378f4524155c64be05be530069d1192bd9050df2a0d7	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-14327:latest
+clb-pyc-044	scipy__scipy-4143	scipy/scipy	python50	scipy__scipy-clb-044	pr	4143	https://github.com/scipy/scipy/pull/4143	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-044@sha256:9fe873ce996a616f8b98a2c4d79a2e89e565d41206a8d7b3a30ffebc06e8aabc	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-4143:latest
+clb-pyc-034	scipy__scipy-8822	scipy/scipy	python50	scipy__scipy-clb-034	pr	8822	https://github.com/scipy/scipy/pull/8822	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-clb-034@sha256:f3c2ab9267fb35d07c82906d18b8de02c4ff9352d9eaf37da16962f54667a4ac	yutu0814/sweb.eval.x86_64.scipy_1776_scipy-8822:latest
+-	sergey-dryabzhinsky__python-zstd-26	sergey-dryabzhinsky/python-zstd	python50	-	pr	26	https://github.com/sergey-dryabzhinsky/python-zstd/pull/26	-	yutu0814/sweb.eval.x86_64.sergey-dryabzhinsky_1776_python-zstd-26:latest
+-	sergey-dryabzhinsky__python-zstd-96	sergey-dryabzhinsky/python-zstd	python50	-	pr	96	https://github.com/sergey-dryabzhinsky/python-zstd/pull/96	-	yutu0814/sweb.eval.x86_64.sergey-dryabzhinsky_1776_python-zstd-96:latest
+clb-pyc-046	tskit-dev__tskit-637	tskit-dev/tskit	python50	tskit-dev__tskit-clb-046	pr	637	https://github.com/tskit-dev/tskit/pull/637	yutu0814/sweb.eval.x86_64.tskit-dev_1776_tskit-clb-046@sha256:38fcbddcdd4bdf3684f08e3f12085a58b460218c0a9e15a05539aeecb3580a7b	yutu0814/sweb.eval.x86_64.tskit-dev_1776_tskit-637:latest
+clb-pyc-070	ultrajson__ultrajson-426	ultrajson/ultrajson	python50	ultrajson__ultrajson-clb-070	pr	426	https://github.com/ultrajson/ultrajson/pull/426	yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-clb-070@sha256:70d76db1e544c8ef7d53a58d50b7acaf906e3775b47016526edb54ed9f9d123f	yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-426:latest
+clb-pyc-071	ultrajson__ultrajson-441	ultrajson/ultrajson	python50	ultrajson__ultrajson-clb-071	pr	441	https://github.com/ultrajson/ultrajson/pull/441	yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-clb-071@sha256:1360b4e409af17a90319f15a59f1d3af12cc75c5c0aade43f712b4d06eeb6587	yutu0814/sweb.eval.x86_64.ultrajson_1776_ultrajson-441:latest

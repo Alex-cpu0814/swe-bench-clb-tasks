@@ -96,8 +96,6 @@ swebench eval scratch/local-swebench/dataset/SWE-bench_CLB \
 
 ## 维护与导出
 
-新增任务镜像或重建旧镜像时，按 [CLB 任务镜像制作流程](image-build-workflow.md) 编写、构建和验收。
-
 修改构建或测试配置后，可重新生成指定任务的文件。省略 `--instance_ids` 会重新生成所有任务。`--check` 检查仓库中的生成文件是否与当前配置一致。
 
 ~~~bash
