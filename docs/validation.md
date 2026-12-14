@@ -26,6 +26,11 @@
 | `lwjgl__lwjgl3-496` | `LWJGL/lwjgl3` | PASS（F2P 1/1, P2P 2/2） | FAIL（F2P 0/1, P2P 2/2） |
 | `lwjgl__lwjgl3-673` | `LWJGL/lwjgl3` | PASS（F2P 2/2, P2P 1/1） | FAIL（F2P 0/2, P2P 1/1） |
 
+## NumPy #12805 题面来源更新（2026-12-14）
+
+`numpy__numpy-12805` 的题面采用 [PR #12805](https://github.com/numpy/numpy/pull/12805) 的标题和正文，原文快照获取于 2026-12-14。GitHub 返回的正文最后更新时间为 2019-05-20。PR 的合并提交为 `2b05f3e38431842ff06df9b2958d22c5a0588767`，与任务的参考修复记录一致。
+该题面属于上游 PR 描述，包含 `dtype` 引用所有权、重复释放及修复前后测试结果等上游原文信息。旧题面对应的模型实验应按原快照解释，后续实验使用这次更新后的题面。
+
 ## Python-zstd 题面与实例编号更新（2026-12-14）
 
 原 `sergey-dryabzhinsky__python-zstd-26` 改为 `sergey-dryabzhinsky__python-zstd-24`，题面使用 [Issue #24](https://github.com/sergey-dryabzhinsky/python-zstd/issues/24) 的标题和正文，参考修复仍来自 [PR #26](https://github.com/sergey-dryabzhinsky/python-zstd/pull/26)。
