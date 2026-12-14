@@ -1,1 +1,8 @@
-numpy.ravel_multi_index does not reject non-empty indices when one dimension is zero. Depending on mode, Base returns without the required ValueError or performs division by zero and terminates with SIGFPE. Empty index arrays must remain valid.
+BUG: Add missing check for 0-sized array in ravel_multi_index
+In wrap and clip modes ravel_multi_index crashes or gave
+invalid results if input arrays were empty but the shape not.
+
+
+---
+
+A small silly fix from 7 years ago I found while trying to clean up my branches a bit.
