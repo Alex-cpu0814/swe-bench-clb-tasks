@@ -26,6 +26,11 @@
 | `lwjgl__lwjgl3-496` | `LWJGL/lwjgl3` | PASS（F2P 1/1, P2P 2/2） | FAIL（F2P 0/1, P2P 2/2） |
 | `lwjgl__lwjgl3-673` | `LWJGL/lwjgl3` | PASS（F2P 2/2, P2P 1/1） | FAIL（F2P 0/2, P2P 1/1） |
 
+## NumPy #16276 题面来源更新（2026-12-14）
+
+`numpy__numpy-16276` 的题面采用 [PR #16276](https://github.com/numpy/numpy/pull/16276) 的标题和正文，原文快照获取于 2026-12-14，GitHub 返回的正文最后更新时间为 2020-05-18。PR 合并提交为 `8cb86fd7b454b40c7b822146d5e26c55fdc183ec`，与任务参考修复记录一致。
+正文列出六种受影响操作，说明零维 `out` 被转换为标量后导致后续调用失败，并提供调用示例。旧题面对应的模型实验应按原快照解释。
+
 ## NumPy #15164 题面来源更新（2026-12-14）
 
 `numpy__numpy-15164` 的题面采用 [PR #15164](https://github.com/numpy/numpy/pull/15164) 的标题和正文，原文快照获取于 2026-12-14，GitHub 返回的正文最后更新时间为 2020-01-06。PR 合并提交为 `21e796e159dd4865a265b94a044ddb144e4e0af1`，与任务参考修复记录一致。
