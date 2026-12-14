@@ -262,3 +262,15 @@ array([[ 0.,  0.,  0.,  1.,  1.,  1.,  2.,  2.,  2.],
 
 Thanks for your consideration!
 
+---
+
+### Expected API & Behavior
+
+To preserve backward compatibility with existing callers, do not change the default behavior of `scipy.ndimage.zoom()`. Instead:
+
+1. Add a keyword-only optional parameter `grid_mode=False` to `scipy.ndimage.zoom()`:
+   - When `grid_mode=False` (default), keep the existing behavior that zooms the distance between pixel centers.
+   - When `grid_mode=True`, zoom using the full pixel extent (matching `skimage.transform.resize` / `numpy.kron` replication for integer zoom factors with `order=0` under grid-compatible boundary modes such as `'nearest'`, `'reflect'`, `'mirror'`, `'grid-wrap'`, and `'grid-constant'`).
+2. When `grid_mode=True` is used together with the non-grid boundary modes `'constant'` or `'wrap'`, emit a `UserWarning` recommending the corresponding grid mode (`'grid-constant'` or `'grid-wrap'`), with a message matching:
+   `"It is recommended to use mode = <suggested_mode> instead of <mode> when grid_mode is True."`
+
