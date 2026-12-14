@@ -1,8 +1,20 @@
-Merge pull request #157 from MSeifert04/made_repr_recusionsafe
+`repr()` on self-referential `ItemIdxKey` and `Seen` instances causes infinite recursion
 
-Make the representation of ItemIdxKey and Seen recusion safe
+When an `ItemIdxKey` or `Seen` instance contains a reference to itself, calling `repr()` fails with infinite recursion instead of returning a bounded recursive representation.
 
-normal string (not unicode) representation of Seen and ItemIdxKey on Python2
+Example:
 
-This should make the representation of ItemIdxKey and Seen
-recusion safe
+```python
+from iteration_utilities import ItemIdxKey, Seen
+
+iik = ItemIdxKey(10, 2)
+iik.item = [iik]
+repr(iik)  # should return 'ItemIdxKey(item=[ItemIdxKey(...)], idx=2)'
+
+s = Seen()
+s.contains_add([s])
+repr(s)    # should return 'Seen(set(), seenlist=[[Seen(...)]])' (or 'Seen(set([]), seenlist=[[Seen(...)]])' on Python 2)
+```
+
+Expected behavior:
+`repr()` on `ItemIdxKey` and `Seen` should handle self-referential objects safely without infinite recursion or memory leaks, using `ItemIdxKey(...)` and `Seen(...)` as placeholders for recursive occurrences.
