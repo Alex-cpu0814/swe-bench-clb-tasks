@@ -77,8 +77,8 @@
 | 实例 | 上游仓库 |
 | --- | --- |
 | [kohlschutter__junixsocket-116](kohlschutter__junixsocket-116/) | kohlschutter/junixsocket ([Issue #116](https://github.com/kohlschutter/junixsocket/issues/116)) |
-| [kohlschutter__junixsocket-case160-90](kohlschutter__junixsocket-case160-90/) | kohlschutter/junixsocket ([Issue #90](https://github.com/kohlschutter/junixsocket/issues/90)) |
-| [kohlschutter__junixsocket-case161-90](kohlschutter__junixsocket-case161-90/) | kohlschutter/junixsocket ([Issue #90](https://github.com/kohlschutter/junixsocket/issues/90)) |
+| [kohlschutter__junixsocket-write-90](kohlschutter__junixsocket-write-90/) | kohlschutter/junixsocket ([Issue #90](https://github.com/kohlschutter/junixsocket/issues/90)) |
+| [kohlschutter__junixsocket-read-90](kohlschutter__junixsocket-read-90/) | kohlschutter/junixsocket ([Issue #90](https://github.com/kohlschutter/junixsocket/issues/90)) |
 | [lwjgl__lwjgl3-409](lwjgl__lwjgl3-409/) | LWJGL/lwjgl3 ([Issue #409](https://github.com/LWJGL/lwjgl3/issues/409)) |
 | [ninia__jep-77](ninia__jep-77/) | ninia/jep ([Issue #77](https://github.com/ninia/jep/issues/77)) |
 | [ninia__jep-d2ab3f0343a5](ninia__jep-d2ab3f0343a5/) | ninia/jep ([commit d2ab3f0343a5](https://github.com/ninia/jep/commit/d2ab3f0343a518948ee44f09279e7ccf6922b856)) |

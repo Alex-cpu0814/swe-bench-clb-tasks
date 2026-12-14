@@ -26,6 +26,23 @@
 | `lwjgl__lwjgl3-496` | `LWJGL/lwjgl3` | PASS（F2P 1/1, P2P 2/2） | FAIL（F2P 0/1, P2P 2/2） |
 | `lwjgl__lwjgl3-673` | `LWJGL/lwjgl3` | PASS（F2P 2/2, P2P 1/1） | FAIL（F2P 0/2, P2P 1/1） |
 
+## junixsocket Issue #90 读写任务重命名（2026-12-14）
+
+为区分同一 [Issue #90](https://github.com/kohlschutter/junixsocket/issues/90) 下的读、写超时修复，实例编号与当前镜像名称同步更新：
+
+| 旧实例编号 | 新实例编号 | 当前 Docker Hub 镜像 |
+| --- | --- | --- |
+| `kohlschutter__junixsocket-case161-90` | `kohlschutter__junixsocket-read-90` | `yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-read-90:latest` |
+| `kohlschutter__junixsocket-case160-90` | `kohlschutter__junixsocket-write-90` | `yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-write-90:latest` |
+
+`read`、`write` 表示目标修复路径，`90` 保留上游 Issue 编号。任务目录、元数据、Dockerfile 生成配置、任务索引和实例映射表使用新编号。Base、题面、参考补丁、评分测试和评估脚本逐字节保持一致。下文历史验收和历史实验保留其原编号。
+
+两个新镜像名称已发布到 Docker Hub，保持原镜像内容。`read-90` 的索引摘要为 `sha256:8682b90df8a0de93fb2620cf85ae10f18799c4a4e1af5a73bb5dde8c022a782f`，`linux/amd64` 清单摘要为 `sha256:03c71427fe295b5e6fe5ef11211b97b392fefb9af8afd7589ddcf7308eef25d6`；`write-90` 的索引摘要为 `sha256:4e2e29cb29f09d0608e426ce7de4376633be358f79aa3d8ea4c8aff8b442c9b7`，`linux/amd64` 清单摘要为 `sha256:27cad55c45ea2b0776c0159574b53c5c8b523388cb46bf278a8512acb983de8f`。旧镜像名称继续保留供历史实验使用。
+
+生成检查通过（`Checked 66 tasks, 0 files differ.`），全量导出仍为 66 行、官方 14 列，使用新实例编号及镜像名称。题面来源文档中的两个实例名称同步更新。核验记录位于 `scratch/junixsocket-read-write-rename-20261214/`。
+
+两个新名称均已实际拉取并核对为 `linux/amd64`，摘要与上述远端记录一致。使用 SWE-bench 5.0.2 按新 ID 重跑 Base/Gold：每题的 1 项 F2P 在 Base 失败、在 Gold 通过，1 项 P2P 在两种对照均通过，四次评测均无基础设施错误。运行 ID 为 `junixsocket-{read,write}-90-{base,gold}-20261214`，逐项结果保存于同目录的 `controls.json`。
+
 ## NumPy #11684 题面补充上游澄清（2026-12-14）
 
 `numpy__numpy-11684` 保留 [Issue #7165](https://github.com/numpy/numpy/issues/7165) 的原标题和完整正文，并追加 mattip 于 2018-10-10 14:29:52 UTC 发布的[上游澄清评论](https://github.com/numpy/numpy/issues/7165#issuecomment-428594653)全文，标明来源链接、作者和日期。原文快照获取于 2026-12-14。

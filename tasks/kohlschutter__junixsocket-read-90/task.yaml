@@ -2,8 +2,8 @@ base_commit: 1df1513c64079a5100cdc2a372558e1f77849c0f
 datasets:
 - Alex-cpu0814/SWE-bench_CLB
 eval_type: pass_and_fail
-image: yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-case161-90:latest
-instance_id: kohlschutter__junixsocket-case161-90
+image: yutu0814/sweb.eval.x86_64.kohlschutter_1776_junixsocket-read-90:latest
+instance_id: kohlschutter__junixsocket-read-90
 log_parser: parse_log_maven
 repo: kohlschutter/junixsocket
 split: test

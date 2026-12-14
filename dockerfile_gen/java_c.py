@@ -240,8 +240,8 @@ rm -rf /root/.m2/repository/com/kohlschutter/junixsocket
 git clean -fdx
 mkdir -p /benchmark /inputs /results""",
     },
-    "kohlschutter__junixsocket-case160-90": junixsocket_timeout_recipe("testSocketTimeoutException"),
-    "kohlschutter__junixsocket-case161-90": junixsocket_timeout_recipe("issue14Pass"),
+    "kohlschutter__junixsocket-write-90": junixsocket_timeout_recipe("testSocketTimeoutException"),
+    "kohlschutter__junixsocket-read-90": junixsocket_timeout_recipe("issue14Pass"),
     "kohlschutter__junixsocket-81": {
         "base_stages": """FROM centos@sha256:a93df2e96e07f56ea48f215425c6f1673ab922927894595bb5c0ee4c5a955133 AS legacy
 FROM docker.io/library/maven:3.9.9-eclipse-temurin-17-focal@sha256:45ddc84a2e7f75ab7faf290085a0292dd8adc5e7674a89231f6a879b60f4358d AS maven_tools""",
@@ -572,8 +572,8 @@ MULTILINGUAL_STYLE_TESTS = {
     "kohlschutter__junixsocket-116",
     "kohlschutter__junixsocket-140",
     "kohlschutter__junixsocket-81",
-    "kohlschutter__junixsocket-case160-90",
-    "kohlschutter__junixsocket-case161-90",
+    "kohlschutter__junixsocket-write-90",
+    "kohlschutter__junixsocket-read-90",
     "lwjgl__lwjgl3-115",
     "lwjgl__lwjgl3-409",
     "lwjgl__lwjgl3-418",
@@ -632,12 +632,12 @@ DIRECT_TEST_BUILDS = {
         -DskipTests \
         -Djunixsocket.custom.arch=amd64-Linux-clang-jni \
         -Djunixsocket.custom.shaded=default""",
-    "kohlschutter__junixsocket-case160-90": r"""mvn -B -o -Prelease-native \
+    "kohlschutter__junixsocket-write-90": r"""mvn -B -o -Prelease-native \
         -pl junixsocket-native-common,junixsocket-native-custom -am clean install \
         -Dmaven.test.skip=true \
         -Djunixsocket.custom.arch=amd64-Linux-clang-jni \
         -Djunixsocket.custom.shaded=default""",
-    "kohlschutter__junixsocket-case161-90": r"""mvn -B -o -Prelease-native \
+    "kohlschutter__junixsocket-read-90": r"""mvn -B -o -Prelease-native \
         -pl junixsocket-native-common,junixsocket-native-custom -am clean install \
         -Dmaven.test.skip=true \
         '-Djunixsocket.native.clang.c.options=-Wall -Wextra -Wno-reserved-id-macro -Wno-undef -Wno-cast-qual -Wno-disabled-macro-expansion -Wno-language-extension-token -Wno-gnu-auto-type -Wno-c++11-extensions -Wno-c++98-compat -Wno-empty-translation-unit -Wno-gnu-empty-initializer -Werror-implicit-function-declaration -Wint-conversion -Wno-unused-command-line-argument -fno-strict-overflow -finline-functions -fwrapv -fPIC -fvisibility=hidden -fno-common -Os -std=gnu11 -Djunixsocket_use_poll_for_read' \
@@ -692,11 +692,11 @@ mvn -B -o -Dstyle.color=never -Puse-snapshots -pl junixsocket-common -am test \
     -Dtest=org.newsclub.net.unix.domain.AbstractNamespaceTest#testBind && \
 mvn -B -o -Dstyle.color=never -Puse-snapshots -pl junixsocket-common -am test \
     -Dtest=org.newsclub.net.unix.domain.AbstractNamespaceTest#testBindTrailingZeroes''',
-    "kohlschutter__junixsocket-case160-90": r"""mvn -B -o -Dstyle.color=never -f junixsocket-common/pom.xml test \
+    "kohlschutter__junixsocket-write-90": r"""mvn -B -o -Dstyle.color=never -f junixsocket-common/pom.xml test \
     -Dtest=org.newsclub.net.unix.SoTimeoutTest#testSocketTimeoutExceptionRead && \
 mvn -B -o -Dstyle.color=never -f junixsocket-common/pom.xml test \
     -Dsurefire.timeout=15 -Dtest=org.newsclub.net.unix.SoTimeoutTest#testSocketTimeoutExceptionWrite""",
-    "kohlschutter__junixsocket-case161-90": r"""mvn -B -o -Dstyle.color=never -f junixsocket-common/pom.xml test \
+    "kohlschutter__junixsocket-read-90": r"""mvn -B -o -Dstyle.color=never -f junixsocket-common/pom.xml test \
     -Dtest=org.newsclub.net.unix.SoTimeoutTest#issue14Pass && \
 mvn -B -o -Dstyle.color=never -f junixsocket-common/pom.xml test \
     -Dsurefire.timeout=30 -Dtest=org.newsclub.net.unix.SoTimeoutTest#testSocketTimeoutException""",

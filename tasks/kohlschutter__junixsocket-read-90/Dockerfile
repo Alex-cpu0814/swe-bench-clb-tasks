@@ -17,7 +17,7 @@ ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
 
 ARG REPO_URL=https://github.com/kohlschutter/junixsocket.git
 ARG BASE_COMMIT=1df1513c64079a5100cdc2a372558e1f77849c0f
-ARG INSTANCE_ID=kohlschutter__junixsocket-case161-90
+ARG INSTANCE_ID=kohlschutter__junixsocket-read-90
 
 RUN <<'EOF_b1406053c7c0'
 #!/bin/bash
