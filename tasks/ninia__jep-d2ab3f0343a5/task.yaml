@@ -2,8 +2,8 @@ base_commit: bbf96b5cbb83fe9e4edef71d410d29460084d5fc
 datasets:
 - Alex-cpu0814/SWE-bench_CLB
 eval_type: pass_and_fail
-image: yutu0814/sweb.eval.x86_64.ninia_1776_jep-9:latest
-instance_id: ninia__jep-9
+image: yutu0814/sweb.eval.x86_64.ninia_1776_jep-d2ab3f0343a5:latest
+instance_id: ninia__jep-d2ab3f0343a5
 log_parser: parse_log_django
 repo: ninia/jep
 split: test

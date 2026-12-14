@@ -26,6 +26,14 @@
 | `lwjgl__lwjgl3-496` | `LWJGL/lwjgl3` | PASS（F2P 1/1, P2P 2/2） | FAIL（F2P 0/1, P2P 2/2） |
 | `lwjgl__lwjgl3-673` | `LWJGL/lwjgl3` | PASS（F2P 2/2, P2P 1/1） | FAIL（F2P 0/2, P2P 1/1） |
 
+## JEP 提交题面与实例编号更新（2026-12-14）
+
+原 `ninia__jep-9` 改为 `ninia__jep-d2ab3f0343a5`，题面采用 [参考提交](https://github.com/ninia/jep/commit/d2ab3f0343a518948ee44f09279e7ccf6922b856) 的原标题和完整提交说明，原文快照获取于 2026-12-14。提交时间为 2015-04-27。
+原 PR #9 关联有误：该 PR 在 2015-01-28 关闭且未合并，其提交清单不含本任务参考提交。GitHub 对参考提交的关联 PR 查询返回空列表。提交说明中提到 Issue #11，涉及撤回一项整数/布尔重载兼容性修改。
+本任务五项 F2P 检查异常映射及导入失败行为，属于参考提交的部分改动范围。题面保留其余改动和 `Change-Id` 等上游原文，来源类型标记为 commit。旧 ID 到新 ID 的对应关系记录在此，新任务索引和映射表使用提交链接。旧题面对应的模型实验应按原快照解释。
+
+使用 SWE-bench 5.0.2 以新 ID 重跑对照，五项 F2P 在 Base 全部失败、Gold 全部通过，69 项 P2P 在两种对照均通过，无基础设施错误。运行 ID 为 `jep-commit-{base,gold}-20261214`。
+
 ## Pygame #804 题面来源更新（2026-12-14）
 
 `pygame__pygame-804` 的题面采用 [PR #804](https://github.com/pygame/pygame/pull/804) 的原标题和完整正文，原文快照获取于 2026-12-14，GitHub 返回的正文最后更新时间为 2019-02-11。PR 合并提交为 `20ff3f8e021d207b6053dd98eadf606c1eb8f451`，与任务参考修复记录一致。

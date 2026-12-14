@@ -34,7 +34,7 @@ TEST_PATCH_DELIMITERS = dict.fromkeys(
         "ninia__jep-40",
         "ninia__jep-77",
         "ninia__jep-79",
-        "ninia__jep-9",
+        "ninia__jep-d2ab3f0343a5",
         "numpy__numpy-16351",
         "numpy__numpy-16276",
         "numpy__numpy-15164",

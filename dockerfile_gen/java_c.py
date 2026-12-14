@@ -97,7 +97,7 @@ JEP_SYSTEM_PACKAGES = (
 
 
 IMAGE_RECIPES = {
-    "ninia__jep-9": {
+    "ninia__jep-d2ab3f0343a5": {
         "base_image": "docker.io/library/eclipse-temurin:8-jdk-jammy@sha256:d57e5d0e3e5dd4cabb74feccfdb36249a58c76a3354a33ee8737813df93b7e0d",
         "apt_setup": JEP_APT_SETUP,
         "apt_install_attempts": 4,
@@ -584,7 +584,7 @@ MULTILINGUAL_STYLE_TESTS = {
     "ninia__jep-22",
     "ninia__jep-40",
     "ninia__jep-77",
-    "ninia__jep-9",
+    "ninia__jep-d2ab3f0343a5",
 }
 GUARDED_MULTILINGUAL_SETUP = MULTILINGUAL_STYLE_TESTS - {"kohlschutter__junixsocket-116"}
 PILOT_NORMALIZERS = {
@@ -624,7 +624,7 @@ DIRECT_TEST_BUILDS = {
     ),
     "ninia__jep-40": "python setup.py install",
     "ninia__jep-77": "sed -i 's/unittest.TextTestRunner()/unittest.TextTestRunner(verbosity=2)/' tests/runtests.py",
-    "ninia__jep-9": "python setup.py install &&\n"
+    "ninia__jep-d2ab3f0343a5": "python setup.py install &&\n"
     "sed -i \"s/unittest.main(module='tests')/unittest.main(module='tests', verbosity=2)/\" runtests.py",
     "kohlschutter__junixsocket-140": f"mvn -B -o -ntp -Dstyle.color=never {JUNIXSOCKET_140_BUILD_OPTIONS}",
     "kohlschutter__junixsocket-116": r"""mvn -B -o -Puse-snapshots,release-native \
@@ -674,7 +674,7 @@ DIRECT_TEST_COMMANDS = {
     "ninia__jep-22": "python setup.py test 2>&1",
     "ninia__jep-40": "python setup.py test 2>&1",
     "ninia__jep-77": "python setup.py test 2>&1",
-    "ninia__jep-9": "python setup.py test 2>&1",
+    "ninia__jep-d2ab3f0343a5": "python setup.py test 2>&1",
     "lwjgl__lwjgl3-87": r"""
     rm -f -- bin/HTML/tests/testng-results.xml || exit 2
     ant -noinput -propertyfile /opt/clb/lwjgl-debug-allocator.properties all || exit 2
@@ -730,7 +730,7 @@ DIRECT_TEST_TRACKED_FILES = {
     "ninia__jep-17": {"runtests.py"},
     "ninia__jep-22": {"runtests.py"},
     "ninia__jep-77": {"tests/runtests.py"},
-    "ninia__jep-9": {"runtests.py"},
+    "ninia__jep-d2ab3f0343a5": {"runtests.py"},
 }
 
 

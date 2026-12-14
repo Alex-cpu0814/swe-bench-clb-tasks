@@ -33,7 +33,7 @@ Predictions with legacy IDs can be evaluated against the [historical 72-task rev
 The `test` split contains one row per repair task. Each row has these fields.
 
 ```text
-instance_id       (str)        Task ID in the form owner__repo-N (upstream PR or issue number).
+instance_id       (str)        Task ID in the form owner__repo-N (upstream PR/issue number or reference commit prefix).
 repo              (str)        Upstream GitHub repository in owner/repo form.
 base_commit       (str)        Commit SHA at which the repair starts.
 version           (str)        CLB release identifier.

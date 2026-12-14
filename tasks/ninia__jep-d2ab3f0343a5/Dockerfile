@@ -41,7 +41,7 @@ ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
 
 ARG REPO_URL=https://github.com/ninia/jep.git
 ARG BASE_COMMIT=bbf96b5cbb83fe9e4edef71d410d29460084d5fc
-ARG INSTANCE_ID=ninia__jep-9
+ARG INSTANCE_ID=ninia__jep-d2ab3f0343a5
 
 RUN <<'EOF_b1406053c7c0'
 #!/bin/bash
