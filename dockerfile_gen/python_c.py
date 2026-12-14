@@ -326,8 +326,8 @@ python -c 'import os, zstd; print(zstd.version(), zstd.ZSTD_version(), zstd.__fi
 git checkout HEAD -- .
 printf '%s\n' '/build/' '**/__pycache__/' '*.pyc' '*.so' '/zstd.egg-info/' >> .git/info/exclude""",
 }
-IMAGE_RECIPES["sergey-dryabzhinsky__python-zstd-26"] = PYTHON_ZSTD_IMAGE
-IMAGE_RECIPES["sergey-dryabzhinsky__python-zstd-96"] = PYTHON_ZSTD_IMAGE
+IMAGE_RECIPES["sergey-dryabzhinsky__python-zstd-24"] = PYTHON_ZSTD_IMAGE
+IMAGE_RECIPES["sergey-dryabzhinsky__python-zstd-94"] = PYTHON_ZSTD_IMAGE
 IMAGE_RECIPES["pygobject__pycairo-42"] = {
     **IMAGE_RECIPES["pygobject__pycairo-48"],
     "project_setup": IMAGE_RECIPES["pygobject__pycairo-48"]["project_setup"].replace("1.14.1", "1.13.3"),
@@ -559,7 +559,7 @@ NO_TEST_NODE_APPEND = {
     "ultrajson__ultrajson-441",
     "python-pillow__pillow-2634",
     "cheetahtemplate3__cheetah3-26", "ghaering__pysqlite-33",
-    "sergey-dryabzhinsky__python-zstd-26", "sergey-dryabzhinsky__python-zstd-96",
+    "sergey-dryabzhinsky__python-zstd-24", "sergey-dryabzhinsky__python-zstd-94",
     "numpy__numpy-16351", "numpy__numpy-1523",
     "pygame__pygame-2398", "pygame__pygame-2927", "pygame__pygame-702", "pygame__pygame-804",
     "pygame__pygame-180",
@@ -693,8 +693,8 @@ DIRECT_TEST_BUILDS = {
     "mseifert04__iteration_utilities-192": "python setup.py build_ext --inplace --force",
     "mseifert04__iteration_utilities-198": "python setup.py build_ext --inplace --force",
     "mseifert04__iteration_utilities-200": "python setup.py build_ext --inplace --force",
-    "sergey-dryabzhinsky__python-zstd-26": "python setup.py build_ext --inplace --force",
-    "sergey-dryabzhinsky__python-zstd-96": "python setup.py build_ext --inplace --force",
+    "sergey-dryabzhinsky__python-zstd-24": "python setup.py build_ext --inplace --force",
+    "sergey-dryabzhinsky__python-zstd-94": "python setup.py build_ext --inplace --force",
     "numpy__numpy-1523": (
         "(sed -i '5i from distutils.errors import DistutilsExecError' numpy/distutils/ccompiler.py &&\n"
         "    python2.7 setup.py build_ext -i --force &&\n"
@@ -809,7 +809,7 @@ exit "$test_status"
     "mseifert04__iteration_utilities-192": "python -c 'import pytest, sys; str(pytest.raises(ValueError, int, \"x\")); sys.exit(pytest.main(sys.argv[1:]))' -v --color=no",
     "mseifert04__iteration_utilities-198": "python -c 'import pytest, sys; str(pytest.raises(ValueError, int, \"x\")); sys.exit(pytest.main(sys.argv[1:]))' -v --color=no",
     "mseifert04__iteration_utilities-200": "python -c 'import _pytest._code, pytest, sys; sys.exit(pytest.main(sys.argv[1:]))' -v --color=no",
-    "sergey-dryabzhinsky__python-zstd-26": (
+    "sergey-dryabzhinsky__python-zstd-24": (
         "python -m unittest -v "
         "tests.test_compress.TestZSTD.test_compression_default_level "
         "tests.test_compress.TestZSTD.test_compression_default_level_zero "
@@ -817,7 +817,7 @@ exit "$test_status"
         "tests.test_compress.TestZSTD.test_compression_negative_level "
         "tests.test_compress.TestZSTD.test_compression_negative_level_notdefault 2>&1"
     ),
-    "sergey-dryabzhinsky__python-zstd-96": (
+    "sergey-dryabzhinsky__python-zstd-94": (
         "python -m unittest -v "
         "tests.test_compress.TestZstdCompress.test_compression_empty_string "
         "tests.test_compress.TestZstdCompress.test_compression_level20 "

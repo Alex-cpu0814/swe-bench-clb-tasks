@@ -26,6 +26,14 @@
 | `lwjgl__lwjgl3-496` | `LWJGL/lwjgl3` | PASS（F2P 1/1, P2P 2/2） | FAIL（F2P 0/1, P2P 2/2） |
 | `lwjgl__lwjgl3-673` | `LWJGL/lwjgl3` | PASS（F2P 2/2, P2P 1/1） | FAIL（F2P 0/2, P2P 1/1） |
 
+## Python-zstd 题面与实例编号更新（2026-12-14）
+
+原 `sergey-dryabzhinsky__python-zstd-26` 改为 `sergey-dryabzhinsky__python-zstd-24`，题面使用 [Issue #24](https://github.com/sergey-dryabzhinsky/python-zstd/issues/24) 的标题和正文，参考修复仍来自 [PR #26](https://github.com/sergey-dryabzhinsky/python-zstd/pull/26)。
+原 `sergey-dryabzhinsky__python-zstd-96` 改为 `sergey-dryabzhinsky__python-zstd-94`，题面使用 [Issue #94](https://github.com/sergey-dryabzhinsky/python-zstd/issues/94) 的标题和正文，参考修复仍来自 [PR #96](https://github.com/sergey-dryabzhinsky/python-zstd/pull/96)。
+两题保留原 Base、参考补丁与评分测试。上表记录对应旧 ID 的原始验收。旧镜像名称供历史实验复现，新任务元数据使用 Issue 编号对应的镜像名称。
+
+使用 SWE-bench 5.0.2 以新 ID 重跑对照。每题的 1 项 F2P 在 Base 失败、在 Gold 通过。#24 的 4 项 P2P 和 #94 的 3 项 P2P 在两种对照中均通过。运行 ID 为 `zstd-issue-{24,94}-{base,gold}-20261214`。
+
 ## SciPy #1269 原生 pytest 验收（2026-12-06）
 
 任务的 Dockerfile、评估脚本接入公共模板，Dockerfile 一次安装最终测试工具版本，`FFLAGS` 只设置一次。`test.patch`、`gold.patch` 和三个测试标识均保持原样。使用 Python 3.8.20、NumPy 1.17.5、pytest 3.10.1、pytest-forked 1.6.0 及 GFortran 10.2.1。Fortran 编译参数包含历史代码所需的 `-fallow-argument-mismatch` 和共享扩展链接所需的 `-fPIC`。

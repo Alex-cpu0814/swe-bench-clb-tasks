@@ -6,7 +6,7 @@ ENV PYTHONUNBUFFERED=1 LC_ALL=C.UTF-8 PYTHONPATH=/testbed/src:/testbed
 
 ARG REPO_URL=https://github.com/sergey-dryabzhinsky/python-zstd.git
 ARG BASE_COMMIT=5af438e6ad8e91615aac05c0ad5affc6d7161b2f
-ARG INSTANCE_ID=sergey-dryabzhinsky__python-zstd-26
+ARG INSTANCE_ID=sergey-dryabzhinsky__python-zstd-24
 
 RUN <<'EOF_b1406053c7c0'
 #!/bin/bash

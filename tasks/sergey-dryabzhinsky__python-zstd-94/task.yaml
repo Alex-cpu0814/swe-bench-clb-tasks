@@ -2,8 +2,8 @@ base_commit: a542fd7c8de0c081c0e563940ece5510b71e3c35
 datasets:
 - Alex-cpu0814/SWE-bench_CLB
 eval_type: pass_and_fail
-image: yutu0814/sweb.eval.x86_64.sergey-dryabzhinsky_1776_python-zstd-96:latest
-instance_id: sergey-dryabzhinsky__python-zstd-96
+image: yutu0814/sweb.eval.x86_64.sergey-dryabzhinsky_1776_python-zstd-94:latest
+instance_id: sergey-dryabzhinsky__python-zstd-94
 log_parser: parse_log_django
 repo: sergey-dryabzhinsky/python-zstd
 split: test

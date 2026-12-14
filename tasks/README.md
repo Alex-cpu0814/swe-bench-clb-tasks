@@ -50,8 +50,8 @@
 | [scipy__scipy-14327](scipy__scipy-14327/) | scipy/scipy ([PR #14327](https://github.com/scipy/scipy/pull/14327)) |
 | [scipy__scipy-4143](scipy__scipy-4143/) | scipy/scipy ([PR #4143](https://github.com/scipy/scipy/pull/4143)) |
 | [scipy__scipy-8822](scipy__scipy-8822/) | scipy/scipy ([PR #8822](https://github.com/scipy/scipy/pull/8822)) |
-| [sergey-dryabzhinsky__python-zstd-26](sergey-dryabzhinsky__python-zstd-26/) | sergey-dryabzhinsky/python-zstd ([PR #26](https://github.com/sergey-dryabzhinsky/python-zstd/pull/26)) |
-| [sergey-dryabzhinsky__python-zstd-96](sergey-dryabzhinsky__python-zstd-96/) | sergey-dryabzhinsky/python-zstd ([PR #96](https://github.com/sergey-dryabzhinsky/python-zstd/pull/96)) |
+| [sergey-dryabzhinsky__python-zstd-24](sergey-dryabzhinsky__python-zstd-24/) | sergey-dryabzhinsky/python-zstd ([Issue #24](https://github.com/sergey-dryabzhinsky/python-zstd/issues/24), [fix PR #26](https://github.com/sergey-dryabzhinsky/python-zstd/pull/26)) |
+| [sergey-dryabzhinsky__python-zstd-94](sergey-dryabzhinsky__python-zstd-94/) | sergey-dryabzhinsky/python-zstd ([Issue #94](https://github.com/sergey-dryabzhinsky/python-zstd/issues/94), [fix PR #96](https://github.com/sergey-dryabzhinsky/python-zstd/pull/96)) |
 | [tskit-dev__tskit-637](tskit-dev__tskit-637/) | tskit-dev/tskit ([PR #637](https://github.com/tskit-dev/tskit/pull/637)) |
 | [ultrajson__ultrajson-426](ultrajson__ultrajson-426/) | ultrajson/ultrajson ([PR #426](https://github.com/ultrajson/ultrajson/pull/426)) |
 | [ultrajson__ultrajson-441](ultrajson__ultrajson-441/) | ultrajson/ultrajson ([PR #441](https://github.com/ultrajson/ultrajson/pull/441)) |

@@ -40,7 +40,7 @@ python prepare_dataset.py -o scratch/local-swebench
 
 Use a fresh output directory if you already prepared an older revision, and use that path in the commands below. To check the generated task repository, run `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`.
 To reuse locally cached source images and pull only missing ones, pass `--use-cached-images`.
-Use the exported local dataset below so inference and evaluation use the IDs from this checkout. Task IDs end in the upstream fix PR number, or the issue number when no fix PR was verified.
+Use the exported local dataset below so inference and evaluation use the IDs from this checkout. Task IDs end in an upstream fix PR number or the corresponding issue number. The task index records the fix PR when it differs from the issue used in the ID.
 
 ## Validate the reference patch
 

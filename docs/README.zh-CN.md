@@ -39,7 +39,7 @@ python prepare_dataset.py -o scratch/local-swebench
 
 如果准备过较早版本，请指定一个新的输出目录，并把下方命令中的路径替换为该目录。要校验本地任务，运行 `swebench dataset check scratch/local-swebench/swe-bench-clb-tasks`。
 如需复用本地源镜像、只拉取缺少的镜像，添加 `--use-cached-images`。
-以下推理和评测命令使用本次导出的本地数据集，确保任务 ID 与本地仓库一致。任务 ID 优先采用上游修复 PR 编号，未核实到修复 PR 时采用 Issue 编号。
+以下推理和评测命令使用本次导出的本地数据集，确保任务 ID 与本地仓库一致。任务 ID 使用上游修复 PR 编号或对应的 Issue 编号。编号采用 Issue 且有独立修复 PR 时，任务索引也记录修复 PR。
 使用旧 ID 的预测应在[历史 72 题数据集](https://huggingface.co/datasets/Alex-cpu0814/SWE-bench_CLB/tree/6814e83d0ddb3437fdb58fe6955b650dac5a32f0)对应的版本上评分。
 
 ## 验证参考补丁
