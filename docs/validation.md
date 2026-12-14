@@ -26,6 +26,15 @@
 | `lwjgl__lwjgl3-496` | `LWJGL/lwjgl3` | PASS（F2P 1/1, P2P 2/2） | FAIL（F2P 0/1, P2P 2/2） |
 | `lwjgl__lwjgl3-673` | `LWJGL/lwjgl3` | PASS（F2P 2/2, P2P 1/1） | FAIL（F2P 0/2, P2P 1/1） |
 
+## NumPy #11684 题面补充上游澄清（2026-12-14）
+
+`numpy__numpy-11684` 保留 [Issue #7165](https://github.com/numpy/numpy/issues/7165) 的原标题和完整正文，并追加 mattip 于 2018-10-10 14:29:52 UTC 发布的[上游澄清评论](https://github.com/numpy/numpy/issues/7165#issuecomment-428594653)全文，标明来源链接、作者和日期。原文快照获取于 2026-12-14。
+原报告希望空列表返回空结果；上游澄清指出，空列表经 `np.asarray` 转为浮点数组，不应作为索引，修复目标是改善空输入及浮点输入的报错信息。这与目标测试中空列表、空元组抛出 `TypeError`、空整型数组仍返回空结果的要求一致。
+
+该评论晚于 PR #11684 首个提交的 author date（2018-08-07 20:04:12 UTC），不符合 SWE-bench 官方 `hints_text` 的评论采集截止规则。本次采用人工补充上游需求澄清的规则，将评论放入 `problem_statement`，`hints_text` 保持为空。实例编号、Base、参考补丁、评分测试和镜像名称均未更改。旧题面对应的模型实验应按原快照解释。
+
+已核对原 Issue 标题和正文、追加评论与上游快照一致，六个评分及环境文件与修改前逐字节一致。本题通过 SWE-bench 官方任务检查和 14 列 Parquet 导出，导出的题面含完整补充说明，`hints_text` 为空。核验记录见 `scratch/numpy-11684-prompt-review-20261214/update-verification.json`。
+
 ## JEP 提交题面与实例编号更新（2026-12-14）
 
 原 `ninia__jep-9` 改为 `ninia__jep-d2ab3f0343a5`，题面采用 [参考提交](https://github.com/ninia/jep/commit/d2ab3f0343a518948ee44f09279e7ccf6922b856) 的原标题和完整提交说明，原文快照获取于 2026-12-14。提交时间为 2015-04-27。
