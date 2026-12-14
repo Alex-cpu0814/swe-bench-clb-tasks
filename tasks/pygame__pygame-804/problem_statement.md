@@ -1,1 +1,3 @@
-event.get(type) should return posted matching events without a TypeError; peek() on an empty queue should be false. Existing get and populated peek behavior should remain correct.
+Fix bugs in event module
+* `event.peek()` did not return a false value if no events were queued.
+* `event.get(type)`  did not work with SDL2.

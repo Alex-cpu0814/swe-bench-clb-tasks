@@ -26,6 +26,11 @@
 | `lwjgl__lwjgl3-496` | `LWJGL/lwjgl3` | PASS（F2P 1/1, P2P 2/2） | FAIL（F2P 0/1, P2P 2/2） |
 | `lwjgl__lwjgl3-673` | `LWJGL/lwjgl3` | PASS（F2P 2/2, P2P 1/1） | FAIL（F2P 0/2, P2P 1/1） |
 
+## Pygame #804 题面来源更新（2026-12-14）
+
+`pygame__pygame-804` 的题面采用 [PR #804](https://github.com/pygame/pygame/pull/804) 的原标题和完整正文，原文快照获取于 2026-12-14，GitHub 返回的正文最后更新时间为 2019-02-11。PR 合并提交为 `20ff3f8e021d207b6053dd98eadf606c1eb8f451`，与任务参考修复记录一致。
+原文列出空事件队列的 `event.peek()` 返回值和 SDL2 下 `event.get(type)` 两个问题，分别对应本任务的 `test_peek_empty` 与 `test_get_type` 目标测试。旧题面对应的模型实验应按原快照解释。
+
 ## NumPy #16351 题面来源更新（2026-12-14）
 
 `numpy__numpy-16351` 的题面采用 [PR #16351](https://github.com/numpy/numpy/pull/16351) 的原标题和完整正文，原文快照获取于 2026-12-14，GitHub 返回的正文最后更新时间为 2020-05-27。
