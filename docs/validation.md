@@ -26,6 +26,11 @@
 | `lwjgl__lwjgl3-496` | `LWJGL/lwjgl3` | PASS（F2P 1/1, P2P 2/2） | FAIL（F2P 0/1, P2P 2/2） |
 | `lwjgl__lwjgl3-673` | `LWJGL/lwjgl3` | PASS（F2P 2/2, P2P 1/1） | FAIL（F2P 0/2, P2P 1/1） |
 
+## NumPy #16351 题面来源更新（2026-12-14）
+
+`numpy__numpy-16351` 的题面采用 [PR #16351](https://github.com/numpy/numpy/pull/16351) 的原标题和完整正文，原文快照获取于 2026-12-14，GitHub 返回的正文最后更新时间为 2020-05-27。
+该 PR 包含两项泄漏修复。当前任务对应其中的数组分配失败路径引用计数泄漏，参考提交为 `a9652077be95f83f56c9b77e7ad1ed7710516626`，已核对出现在 PR 提交清单中。PR 合并提交为 `e4894aef5c93c845081388818a2eb4264c5e1d72`。原正文还讨论指定 `shape` 时 `empty_like` 的另一项泄漏，因此题面范围比本任务的目标测试更宽。旧题面对应的模型实验应按原快照解释。
+
 ## NumPy #16276 题面来源更新（2026-12-14）
 
 `numpy__numpy-16276` 的题面采用 [PR #16276](https://github.com/numpy/numpy/pull/16276) 的标题和正文，原文快照获取于 2026-12-14，GitHub 返回的正文最后更新时间为 2020-05-18。PR 合并提交为 `8cb86fd7b454b40c7b822146d5e26c55fdc183ec`，与任务参考修复记录一致。
